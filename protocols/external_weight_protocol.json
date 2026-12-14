@@ -1,0 +1,61 @@
+{
+  "status": "FROZEN_BEFORE_V8_DATA_ANALYSIS",
+  "started_utc": "2026-10-28T16:36:58Z",
+  "arguments": {
+    "v7_root": "<WORK>/feasibility_v7",
+    "out": "<WORK>/application_v8/results/external_specificity_01",
+    "permutations": 2000,
+    "seed": 20261028
+  },
+  "followup_defined_after_v7_descriptive_results": true,
+  "protocol": "# External conditional gene-weight specificity, v8\n\nThis follow-up protocol was defined after the v7 descriptive responses were observed. It includes **all six frozen programs**, not only P3/P5. It does not refit NMF, infer treatment efficacy, or provide a new independent disease cohort.\n\n## Fixed inputs and definitions\n\nUse `results/state_01/program_gene_weights.tsv` and the original v7 inputs. Require the same full feature universe for P1–P6 and exclude frozen candidate genes exactly as in v7. The primary definition is each program's top 100 positive frozen weights, with all other feature weights set to zero. The sensitivity definition uses all positive weights. Top-100 selection precedes external coverage filtering. Within each external dataset, restrict to the **observed part of the frozen NMF feature universe**, never zero-fill unmeasured genes. Report gene and weight coverage; normalize observed positive weights to sum to one. Low weight coverage (<0.6) is flagged, not silently dropped from the full comparison.\n\nRecompute every frozen program/sample weighted response and require numerical agreement with the v7 `external_bridge_01/program_scores_by_sample.tsv` (absolute tolerance 1e-10, relative tolerance 1e-8). This is an implementation consistency check, not independent biological validation.\n\n## Matching variables fixed without external treatment-response direction\n\n- GSE60332: calculate each feature's mean log1p(CP10K) and count>0 detection fraction in the original ONFH `analysis_keep` cells. Average the six within-donor means/fractions with equal donor weight. Library sizes use all supplied source genes. These matching variables use no glucocorticoid response values. They match the state-discovery expression profile; they are not measured untreated expression in GSE60332.\n- GSE206927: calculate mean log2(TPM+1) and TPM>0 detection fraction across the six NC samples (three NT-NC and three OxLDL-NC). Knockdown samples and KD response direction are not used for matching. NC groups contribute equally because each has three samples.\n- Construct five marginal expression-mean quantile bins and three detection-fraction quantile bins, removing duplicate quantile cut points rather than splitting tied values by gene name. Cross the bins. Empty bins are omitted. Merge any nonempty bin with <20 genes into the closest other bin by Euclidean distance of the weighted centroid in normalized bin-coordinate space; choose the smallest undersized bin first, break ties by minimum original grid-bin number. Continue until all retained strata contain >=20 genes or only one stratum remains. This deterministic rule uses no program response and no treatment effect. Save every gene's original/final stratum, bin edges and merge log.\n\n## Conditional weight-permutation null\n\nDefault 2,000 permutations, fixed seed 20261028; CLI requires at least 1,000. Within each matching stratum, permute the **full program weight vector**, including zeros. One permutation mapping is shared by all six programs and both definitions within a dataset, preserving their joint overlap/weight relationship. For GSE206927 the same mappings are also used for NT and OxLDL contrasts.\n\nEach permutation preserves the observed feature universe, weight multiset, total weight, nonzero count and stratum membership. Save program/stratum weight sums and nonzero counts and validate preservation. The GSE60332 statistic is the equal-weight mean of eight donor-paired weighted log2(treated/untreated) responses. PPARG statistics are the differences in group-mean weighted log2(TPM+1) between KD and NC, separately for NT and OxLDL. No PPARG donor-level test is performed.\n\nFor every definition, program and contrast, report raw and background-centered effects, null mean/median/SD, null quantiles, midrank empirical percentile, and an equal-tail two-sided Monte Carlo reference p value:\n\n`min(1, 2 * min((1 + count(null <= observed))/(B + 1), (1 + count(null >= observed))/(B + 1)))`.\n\nTies count in both tails, and a fixed numerical tolerance is used. The reference p value is **conditional gene-weight specificity**, not a biological-replicate p value. Background centering subtracts the corresponding sample mean over the entire externally observed frozen feature universe from both real and permuted scores. It therefore translates every statistic by the same constant: raw and centered null percentiles and p values must agree, which is explicitly checked.\n\nBH correction is reported within each six-program contrast family. A broader BH correction spans 18 distinct program-by-contrast hypotheses (six programs × three contrasts), separately for the primary top100 and all-weight sensitivity definitions. Raw and centered statistics represent the same conditional null hypothesis and are not double-counted. BY adjustment over the same 18 hypotheses is supplied as a dependence-robust sensitivity calculation. These corrections do not change the conditional/reference interpretation.\n\n## Separate GSE60332 donor analysis\n\nFor each program, definition and raw/centered score, enumerate all `2^8 = 256` donor sign patterns. The reference statistic is the absolute mean; the two-sided p value is the fraction of enumerated sign patterns with absolute mean at least as extreme as observed. No Monte Carlo +1 correction is added to exhaustive enumeration. This is exact enumeration **conditional on independent donors and exchangeable/symmetric paired-difference signs under the null**; it is not evidence that the original experiment randomized channel labels. Apply BH to all six programs within each definition/adjustment family, and additionally report BH across all 24 donor-test rows. Keep this table separate from the gene-weight reference tests.\n\n## Interpretation and limitations\n\nWeight permutation conditions on feature selection and measured expression/detection strata. It does not preserve gene-gene coexpression, so extreme responses can reflect coherent regulation as well as particular perturbation responsiveness. Gene-weight reference percentiles do not prove a unique response to alcohol, a causal state mechanism, or superior component-target prioritization. GSE60332 is hydrocortisone-treated bone endothelium; GSE206927 is PPARG perturbation in valvular endothelium with unresolved donor identities. Centered decreases are relative to the feature-universe response and must not be presented as absolute decreases. The source matrices and v7 outputs remain read-only.\n",
+  "protocol_sha256": "62b54fda1c0aad6e7fbad40478575059d4bd0091c53bd1c14e2a1d395a8d4d80",
+  "script_sha256": "2e216331c1db93e5b351f3c6c6a9090b8cd9602f3582bbefdca4dd5c09237f05",
+  "inputs": {
+    "weights": {
+      "path": "<WORK>/feasibility_v7/results/state_01/program_gene_weights.tsv",
+      "bytes": 674654,
+      "sha256": "f96bdd394c61f46992a0c03664473fd9bc7734a3fce44645df74a670e7d125dd"
+    },
+    "bone": {
+      "path": "<WORK>/feasibility_v7/inputs/GSE60332_gene_log2ratio.tsv.gz",
+      "bytes": 996021,
+      "sha256": "0eae60d8b98dbf4de9b33a19d7146544769e4a5863c959ca9d32386a6446937d"
+    },
+    "pparg": {
+      "path": "<WORK>/feasibility_v7/inputs/GSE206927_gene_tpm.tsv.gz",
+      "bytes": 804240,
+      "sha256": "89fef4cdd172b5c7c322eb6a7e1457e33c44b33148e04baf0aa199b220fbade6"
+    },
+    "candidates": {
+      "path": "<WORK>/feasibility_v7/inputs/frozen_candidate_genes.tsv",
+      "bytes": 6984,
+      "sha256": "7cbb8200a5606ff51c8fdadac81e7514b4b88d773995062e59acdcb65de46849"
+    },
+    "counts": {
+      "path": "<WORK>/feasibility_v7/inputs/counts.mtx",
+      "bytes": 116702867,
+      "sha256": "e94f5d84cb45aab0718d8ce8464e94f4db947ee55206ff9527b752f35b8ca46f"
+    },
+    "genes": {
+      "path": "<WORK>/feasibility_v7/inputs/gene_metadata.tsv",
+      "bytes": 952702,
+      "sha256": "281bf51eabc4615a4e52fb576e5d600c0b1da96180c579fdb91f6287ce918778"
+    },
+    "cells": {
+      "path": "<WORK>/feasibility_v7/inputs/cell_metadata.tsv",
+      "bytes": 1291863,
+      "sha256": "90544e90abe3bda8c2b049387c6928669dd1ab57c2be42f0f38778cfb19488e6"
+    },
+    "previous_scores": {
+      "path": "<WORK>/feasibility_v7/results/external_bridge_01/program_scores_by_sample.tsv",
+      "bytes": 78980,
+      "sha256": "beaf280cb2c5acb1d9296d69d2ffef82f992e0e9f766aa2164a289b7d0dc753f"
+    }
+  },
+  "software": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  }
+}

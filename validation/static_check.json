@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "Static public-copy integrity, table rows, hashes, Python syntax, paths, credentials, and file sizes; not a full scientific reanalysis.",
+  "checks": {
+    "scientific_scripts_verified": 24,
+    "included_inputs_verified": 13,
+    "excluded_large_inputs": [
+      "feasibility_v7/inputs/counts.mtx",
+      "feasibility_v7/inputs/gene_metadata.tsv",
+      "feasibility_v7/inputs/cell_metadata.tsv"
+    ],
+    "result_tables_verified": 49,
+    "python_files_parsed": 20,
+    "file_count": 165,
+    "total_bytes": 20567438,
+    "path_and_credential_scan": "PASS"
+  },
+  "failures": []
+}

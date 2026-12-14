@@ -1,0 +1,5 @@
+test	definition	hypotheses	BH_max_error	BY_max_error	pass_corrections
+conditional	all_weights	42	6.002143226879753e-16	2.824129818890242e-15	True
+conditional	top100	42	1.2975731600306517e-15	5.648259637780484e-15	True
+donor	all_weights	28	8.326672684688674e-17	1.1102230246251565e-16	True
+donor	top100	28	9.020562075079397e-17	1.1102230246251565e-16	True

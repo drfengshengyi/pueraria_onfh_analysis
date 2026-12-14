@@ -1,0 +1,98 @@
+{
+  "onfh1": {
+    "donor_id": "onfh1",
+    "counts_file": "<SOURCE>/execution_v2/data/figshare_19243722/rds/onfh1.rds",
+    "counts_bytes": 33432948,
+    "counts_sha256": "8d64fd7bd9db902d435f1b453eb7a38fd9ee893b0795baaa4635660c2d3dfcb1",
+    "source_qc_file": "<SOURCE>/execution_v2/single_cell/per_donor/onfh1_all_cell_qc.csv.gz",
+    "qc_bytes": 257465,
+    "qc_sha256": "8516384a422fed4146d7fc2a4db68cb9ed6a3750e7385d17c825acdb481e8d88",
+    "n_genes": 60623,
+    "n_cells": 8423,
+    "n_nonzero": 13508835
+  },
+  "onfh2": {
+    "donor_id": "onfh2",
+    "counts_file": "<SOURCE>/execution_v2/data/figshare_19243722/rds/onfh2.rds",
+    "counts_bytes": 31590211,
+    "counts_sha256": "3fec1b7f5106f55bcb6ee7a7e4288035e7d3608fe3c3a43d71908ccb99017ea6",
+    "source_qc_file": "<SOURCE>/execution_v2/single_cell/per_donor/onfh2_all_cell_qc.csv.gz",
+    "qc_bytes": 220090,
+    "qc_sha256": "d07d48d7eacee7c19fcd218dd00f333d1541cc73b9eaec329bfc0bebffbff491",
+    "n_genes": 60623,
+    "n_cells": 7427,
+    "n_nonzero": 12767043
+  },
+  "onfh3": {
+    "donor_id": "onfh3",
+    "counts_file": "<SOURCE>/execution_v2/data/figshare_19243722/rds/onfh3.rds",
+    "counts_bytes": 43649300,
+    "counts_sha256": "67b2060d690458a447437b9ff7c73b8494228b6da05af34f1321980dc947c7a3",
+    "source_qc_file": "<SOURCE>/execution_v2/single_cell/per_donor/onfh3_all_cell_qc.csv.gz",
+    "qc_bytes": 275410,
+    "qc_sha256": "b7f17f11dbaf96ee8171084deaee0ac7fb36f87115b98bc20cfd6824f56376a9",
+    "n_genes": 60623,
+    "n_cells": 9099,
+    "n_nonzero": 17197419
+  },
+  "onfh4": {
+    "donor_id": "onfh4",
+    "counts_file": "<SOURCE>/execution_v2/data/figshare_19243722/rds/onfh4.rds",
+    "counts_bytes": 33914549,
+    "counts_sha256": "3de6fbf6189d7042afa009937d3bf3a03458e81022b0f7b0899917867f1fee61",
+    "source_qc_file": "<SOURCE>/execution_v2/single_cell/per_donor/onfh4_all_cell_qc.csv.gz",
+    "qc_bytes": 218879,
+    "qc_sha256": "6189625c11d4d12fabb998c601d85a9d991165eb3cc9ffa6c47944a91bcf5df1",
+    "n_genes": 60623,
+    "n_cells": 7323,
+    "n_nonzero": 13910481
+  },
+  "onfh5": {
+    "donor_id": "onfh5",
+    "counts_file": "<SOURCE>/execution_v2/data/figshare_19243722/rds/onfh5.rds",
+    "counts_bytes": 56820095,
+    "counts_sha256": "01c421942f408fce51fe7cdba79acb7fd5c09a69a40f529598456963b4b75079",
+    "source_qc_file": "<SOURCE>/execution_v2/single_cell/per_donor/onfh5_all_cell_qc.csv.gz",
+    "qc_bytes": 329375,
+    "qc_sha256": "b8fbbe0b9a82a7485b47138c40c820629b85bc2519accd398b39fe528b6bba1b",
+    "n_genes": 60623,
+    "n_cells": 10851,
+    "n_nonzero": 22776964
+  },
+  "onfh6": {
+    "donor_id": "onfh6",
+    "counts_file": "<SOURCE>/execution_v2/data/figshare_19243722/rds/onfh6.rds",
+    "counts_bytes": 45139557,
+    "counts_sha256": "4ca07b01ff6bcc7ea341abd7634587dc2782b6d532b7470865337132c07f0af7",
+    "source_qc_file": "<SOURCE>/execution_v2/single_cell/per_donor/onfh6_all_cell_qc.csv.gz",
+    "qc_bytes": 328678,
+    "qc_sha256": "f5fc93883be4dd4fe16265510d8d96fc9c7bdeef733a8e8ab060e9548b883c3b",
+    "n_genes": 60623,
+    "n_cells": 11341,
+    "n_nonzero": 18755636
+  },
+  "fnf1": {
+    "donor_id": "fnf1",
+    "counts_file": "<SOURCE>/execution_v2/data/figshare_19243722/rds/fnf1.rds",
+    "counts_bytes": 26149366,
+    "counts_sha256": "af6a458679b859220bc8bd976ccd30a121bbb8d4f1e84e7404299139c0d88d78",
+    "source_qc_file": "<SOURCE>/execution_v2/single_cell/per_donor/fnf1_all_cell_qc.csv.gz",
+    "qc_bytes": 172398,
+    "qc_sha256": "d5f9e1542c8d201c93d907e65634e741d14b19820293e60c34b3130eea7f53a5",
+    "n_genes": 60623,
+    "n_cells": 5777,
+    "n_nonzero": 10198489
+  },
+  "fnf2": {
+    "donor_id": "fnf2",
+    "counts_file": "<SOURCE>/execution_v2/data/figshare_19243722/rds/fnf2.rds",
+    "counts_bytes": 27622663,
+    "counts_sha256": "53d1d236dfe11eef74ac87e9d8c5b83d30ba82aa85c4c12b400939be09f826ad",
+    "source_qc_file": "<SOURCE>/execution_v2/single_cell/per_donor/fnf2_all_cell_qc.csv.gz",
+    "qc_bytes": 168006,
+    "qc_sha256": "975df74dffcdb773b7f24151f1c745fe24fad661d5e333edf3ddaec2feba60eb",
+    "n_genes": 60623,
+    "n_cells": 5404,
+    "n_nonzero": 11135303
+  }
+}

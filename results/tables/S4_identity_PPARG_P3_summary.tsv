@@ -1,0 +1,5 @@
+scope	donor_set	donors_evaluable	donor_ids	median_adjusted_spearman	donors_positive	donors_negative
+arterial	available	4	onfh1|onfh3|onfh5|onfh6	-0.19973797284508688	1	3
+arterial	common	3	onfh1|onfh3|onfh5	-0.12249329841933516	1	2
+arterial_core2	available	3	onfh1|onfh3|onfh5	-0.1272421798823435	1	2
+arterial_core2	common	3	onfh1|onfh3|onfh5	-0.1272421798823435	1	2

@@ -1,0 +1,92 @@
+{
+  "version": "v8_continuous_identity_fixed_usage_v1",
+  "created_utc": "2026-10-28T16:35:18Z",
+  "frozen_v7_script_sha256": "6fa8ceb911dda0429c415d67ae22c08db0822936d701d6dbd1be34af2a44444f",
+  "arguments": {
+    "input_dir": "<WORK>/feasibility_v7/inputs",
+    "v7_results": "<WORK>/feasibility_v7/results/state_01",
+    "v7_reliable_results": "<WORK>/feasibility_v7/results/reliable_01",
+    "v7_script": "<WORK>/feasibility_v7/scripts/run_state_feasibility.py",
+    "output_dir": "<WORK>/application_v8/results/state_01",
+    "seed": 20261028,
+    "threads": 2
+  },
+  "analysis_unit": "donor",
+  "candidates": [
+    "AKR1B1",
+    "AKR1B10",
+    "ALDH1A1",
+    "ALDH1A2",
+    "ALDH1A3",
+    "ALDH1B1",
+    "ALDH2",
+    "ALDH3A1",
+    "AMY1A",
+    "AR",
+    "CA1",
+    "CA12",
+    "CA2",
+    "CA4",
+    "CA7",
+    "CYP19A1",
+    "EGFR",
+    "ESR1",
+    "ESR2",
+    "HDAC6",
+    "HSD17B1",
+    "HSD17B2",
+    "IL2",
+    "MAOA",
+    "MAOB",
+    "PPARA",
+    "PPARG",
+    "PSMB5",
+    "RACGAP1",
+    "TTR",
+    "UGT1A1",
+    "XDH"
+  ],
+  "programs": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "functional_baselines": [
+    "inflammatory_adhesion",
+    "barrier_junction",
+    "angiogenic_response",
+    "flow_homeostasis",
+    "oxidative_response",
+    "hypoxia_glycolysis",
+    "unfolded_protein_response",
+    "mitochondrial_respiration"
+  ],
+  "nuisance_only_panels": [
+    "immediate_early_stress",
+    "cell_cycle"
+  ],
+  "scope_order": [
+    "all",
+    "arterial",
+    "capillary",
+    "venous",
+    "lymphatic"
+  ],
+  "v7_original_adjustment": {
+    "all_EC": "depth, detected genes, mitochondrial fraction, four continuous subtype scores, stress, cycle",
+    "within_subtype": "depth, detected genes, mitochondrial fraction, stress, cycle"
+  },
+  "v8_continuous_identity": "same covariates as v7 all-EC adjustment in every fixed subtype stratum; all four identity scores always included",
+  "arterial_capillary_gradient": "Both component scores are included; their difference is saved as a descriptive coordinate, not an extra collinear covariate",
+  "covariate_transform": "Rank each variable within the same held-out donor and scope; OLS residualize ranks with intercept using frozen v7 helper; correlate residual ranks",
+  "score_reconstruction": "Frozen gene panels excluding every candidate; mean/SD estimated only from the other five donors; held-out subtype labels recomputed exactly as v7",
+  "no_refits": "No NMF, feature selection, gene weights, program matching, cell selection or candidate selection is changed",
+  "donor_row_gate": "same >=20 cells, >=5 target-detected cells and >=10% target detection; program cosine>=0.5; finite adjusted effect",
+  "descriptive_relation_flag": ">=4 evaluable donors, abs(median adjusted rho)>=0.15, >=75% same sign; not a significance or accuracy threshold",
+  "fair_comparison": "Report both method-specific availability and the exact common donor set per target/state/scope; preserve every donor row including empty scopes",
+  "selection_policy": "No search or selection of the best covariate model; v8 identity adjustment is the prespecified primary sensitivity",
+  "inference_limit": "LODO is within-cohort stability at previously selected k; not independent prediction; no efficacy/accuracy/p-value claim"
+}

@@ -1,0 +1,73 @@
+{
+  "GSE60332": {
+    "mean_edges": [
+      0.09518832335696426,
+      0.2649929869080268,
+      0.32859384102914724,
+      0.402346414761436,
+      0.5382485715927042,
+      2.4340386291156033
+    ],
+    "detection_edges": [
+      0.08001358061128151,
+      0.3489698232783828,
+      0.4541108290569682,
+      0.8699284868867566
+    ],
+    "original_strata": 11,
+    "final_strata": 8,
+    "minimum_requested_size": 20,
+    "merges": [
+      {
+        "step": 1,
+        "source": 8,
+        "target": 11,
+        "source_size": 1,
+        "target_size": 190,
+        "new_key": 8,
+        "new_size": 191,
+        "centroid_distance": 0.25
+      },
+      {
+        "step": 2,
+        "source": 9,
+        "target": 6,
+        "source_size": 7,
+        "target_size": 19,
+        "new_key": 6,
+        "new_size": 26,
+        "centroid_distance": 0.25
+      },
+      {
+        "step": 3,
+        "source": 13,
+        "target": 10,
+        "source_size": 9,
+        "target_size": 76,
+        "new_key": 10,
+        "new_size": 85,
+        "centroid_distance": 0.25
+      }
+    ],
+    "source": "six ONFH donor-equal means/detection; not external untreated expression"
+  },
+  "GSE206927": {
+    "mean_edges": [
+      0.0,
+      3.5603337988440513,
+      4.465634102385841,
+      5.292971554438958,
+      6.261333761946672,
+      12.657653750839302
+    ],
+    "detection_edges": [
+      0.0,
+      1.0
+    ],
+    "original_strata": 5,
+    "final_strata": 5,
+    "minimum_requested_size": 20,
+    "merges": [],
+    "source": "six NC source samples; no KD information"
+  }
+}

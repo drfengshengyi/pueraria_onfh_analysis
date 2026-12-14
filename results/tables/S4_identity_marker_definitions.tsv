@@ -1,0 +1,32 @@
+audit_group	gene	source	original_identity_panels	used_in_original_identity	role
+arterial_original	EFNB2	original_v7	arterial	True	within-rule check
+arterial_original	SOX17	original_v7	arterial	True	within-rule check
+arterial_original	GJA4	original_v7	arterial	True	within-rule check
+arterial_original	GJA5	original_v7	arterial	True	within-rule check
+arterial_original	BMX	original_v7	arterial	True	within-rule check
+arterial_original	HEY1	original_v7	arterial	True	within-rule check
+arterial_original	SEMA3G	original_v7	arterial	True	within-rule check
+arterial_core3	SEMA3G	2026	arterial	True	within-rule check
+arterial_core3	GJA4	2026	arterial	True	within-rule check
+arterial_core3	BMX	2026	arterial	True	within-rule check
+arterial_additional_2026	VEGFC	2026		False	complementary marker, not an independent identity label
+arterial_additional_2026	SOX13	2026		False	complementary marker, not an independent identity label
+type_R_2026	AQP1	2026		False	complementary marker, not an independent identity label
+type_R_2026	FMO2	2026		False	complementary marker, not an independent identity label
+type_R_2026	APLNR	2026		False	complementary marker, not an independent identity label
+type_H_2026	RAMP3	2026		False	complementary marker, not an independent identity label
+type_H_2026	SELP	2026	venous	True	within-rule check
+type_H_2026	TSPAN12	2026		False	complementary marker, not an independent identity label
+type_L_2026	CD55	2026		False	complementary marker, not an independent identity label
+type_L_2026	CTSL	2026		False	complementary marker, not an independent identity label
+type_L_2026	VCAM1	2026		False	complementary marker, not an independent identity label
+lymphatic_core4	PROX1	2026	lymphatic	True	within-rule check
+lymphatic_core4	PDPN	2026	lymphatic	True	within-rule check
+lymphatic_core4	LYVE1	2026	lymphatic	True	within-rule check
+lymphatic_core4	CCL21	2026	lymphatic	True	within-rule check
+lymphatic_original	PROX1	original_v7	lymphatic	True	within-rule check
+lymphatic_original	PDPN	original_v7	lymphatic	True	within-rule check
+lymphatic_original	LYVE1	original_v7	lymphatic	True	within-rule check
+lymphatic_original	CCL21	original_v7	lymphatic	True	within-rule check
+lymphatic_original	FLT4	original_v7	lymphatic	True	within-rule check
+ACKR1_2022	ACKR1	2022	venous	True	within-rule check

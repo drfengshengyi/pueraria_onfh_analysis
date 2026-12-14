@@ -1,0 +1,30 @@
+{
+  "version": "uniform_ec_identity_v1",
+  "frozen_before_matrix_read_utc": "2026-10-28T15:47:32Z",
+  "donors": ["onfh1", "onfh2", "onfh3", "onfh4", "onfh5", "onfh6", "fnf1", "fnf2"],
+  "marker_panels": {
+    "ec": ["PECAM1", "CDH5", "CLDN5", "VWF", "EMCN", "ESAM", "KDR", "ENG"],
+    "core": ["PECAM1", "CDH5", "CLDN5", "VWF", "EMCN", "ESAM", "KDR"],
+    "immune": ["PTPRC", "LST1", "TYROBP", "CD3D", "CD79A"],
+    "mural": ["RGS5", "PDGFRB", "CSPG4", "MCAM", "ACTA2", "TAGLN"],
+    "mesenchymal": ["COL1A1", "COL1A2", "DCN", "LUM", "COL3A1", "PDGFRA"]
+  },
+  "source": "Figshare 19243722 v1 provided processed integer count matrices; not FASTQ reprocessing",
+  "qc_base": "n_gene >= 200 & n_gene <= 6000 & pct_mt <= 20; recompute and require exact consistency with supplied flags",
+  "qc_strict": "n_gene >= 500 & n_gene <= 5000 & pct_mt <= 10",
+  "detection": "original integer count > 0",
+  "score": "per-cell mean log1p(count * 10000 / total_count) across all genes in each supplied panel",
+  "strong_immune": "PTPRC detected AND immune panel detected >= 2",
+  "mural_dominant": "mural panel detected >= 3 AND mural mean log1p CP10k > ec mean log1p CP10k",
+  "mesenchymal_dominant": "mesenchymal panel detected >= 3 AND mesenchymal mean log1p CP10k > ec mean log1p CP10k",
+  "main": "qc_base AND ec_detected >= 3 AND core_detected >= 2 AND NOT strong_immune AND NOT mural_dominant AND NOT mesenchymal_dominant",
+  "broad": "qc_base AND ec_detected >= 2 AND core_detected >= 1 AND NOT strong_immune AND NOT(mural_detected >= 3 AND ec_detected <= 2) AND NOT(mesenchymal_detected >= 3 AND ec_detected <= 2)",
+  "old": "qc_base AND author_endothelial AND ec_detected >= 2 AND NOT strong_immune AND NOT(mural_detected >= 3 AND ec_detected <= 2); exact previous ONFH counts required",
+  "mixed_lineage_flag": "ec_detected >= 3 AND (immune_detected >= 2 OR mural_detected >= 3 OR mesenchymal_detected >= 3); flag only, not a computational doublet classification",
+  "exported_cells": "union(main,broad,old), all satisfy qc_base; main selection independent of diagnosis, age, stage and author label",
+  "biological_caution": "Heuristic identity support; not validated new cell identities. Dominant mesenchymal exclusion may remove genuine transition biology; broad subset retains such cells where eligible for sensitivity.",
+  "features": "All supplied genes if identical sets; otherwise explicit observed intersection with presence table. No missing gene zero-fill. Missing required panel genes causes stop.",
+  "analysis_unit": "donor",
+  "normalization_exported": false,
+  "thresholds_adjusted_after_results": false
+}

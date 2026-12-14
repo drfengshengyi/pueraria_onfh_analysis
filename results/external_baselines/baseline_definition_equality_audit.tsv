@@ -1,0 +1,17 @@
+dataset	baseline	scores_and_null_identical
+GSE60332	inflammatory_adhesion	True
+GSE60332	barrier_junction	True
+GSE60332	angiogenic_response	True
+GSE60332	flow_homeostasis	True
+GSE60332	oxidative_response	True
+GSE60332	hypoxia_glycolysis	True
+GSE60332	unfolded_protein_response	True
+GSE60332	mitochondrial_respiration	True
+GSE206927	inflammatory_adhesion	True
+GSE206927	barrier_junction	True
+GSE206927	angiogenic_response	True
+GSE206927	flow_homeostasis	True
+GSE206927	oxidative_response	True
+GSE206927	hypoxia_glycolysis	True
+GSE206927	unfolded_protein_response	True
+GSE206927	mitochondrial_respiration	True

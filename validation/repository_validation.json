@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "created_utc": "2026-12-09T16:40:47.201095+00:00",
+  "scope": "Current engineering tests and bounded numerical recalculation from packaged frozen inputs; not a full NMF/identity/RDS reproduction.",
+  "software_current": {
+    "python": "3.12.16",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2"
+  },
+  "synthetic_tests": {
+    "status": "PASS",
+    "tests": 5,
+    "scope": "Synthetic mathematical/engineering checks only"
+  },
+  "compound_response_recalculation": {
+    "status": "PASS",
+    "responses": {
+      "rows": 24,
+      "keys": [
+        "compound",
+        "program",
+        "definition"
+      ],
+      "numeric_values_compared": 240,
+      "maximum_absolute_difference": 1.1102230246251565e-16,
+      "numeric_tolerance": {
+        "atol": 1e-12,
+        "rtol": 1e-10
+      },
+      "nonnumeric_columns_exact": true
+    },
+    "gene_contributions": {
+      "rows": 14768,
+      "keys": [
+        "compound",
+        "program",
+        "definition",
+        "gene"
+      ],
+      "numeric_values_compared": 44304,
+      "maximum_absolute_difference": 0.0,
+      "numeric_tolerance": {
+        "atol": 1e-12,
+        "rtol": 1e-10
+      },
+      "nonnumeric_columns_exact": true
+    },
+    "comparison": "Numeric values and keys, not gzip bytes or floating-point text formatting",
+    "metadata_version_note": "The historical protocol records a 1441-byte metadata file (ea6e4ec...); the packaged/current table is 1553 bytes (732b3bca...). The matrix and scientific weights have matching hashes. Metadata is hashed but not read for numeric scoring."
+  },
+  "external_score_audit": {
+    "status": "PASS",
+    "direct_scores_verified": 1120,
+    "maximum_direct_score_difference": 2.7200464103316335e-15,
+    "correction_families_verified": 4,
+    "scope": "Independent source-matrix scoring and BH/BY recalculation; no new permutation run and no NMF refit"
+  },
+  "not_rerun": [
+    "Donor RDS export and uniform identity generation",
+    "NMF training, LODO refitting, and weighted all-cell sensitivity",
+    "External 2,000-permutation execution",
+    "Identity-marker and stricter-gate analysis requiring the large count matrix"
+  ],
+  "historical_records_location": "results/audits and protocols; these are archived records, not current-run claims"
+}

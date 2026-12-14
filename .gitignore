@@ -1,0 +1,27 @@
+# Downloaded discovery inputs: do not commit
+frozen_inputs/feasibility_v7/inputs/counts.mtx
+frozen_inputs/feasibility_v7/inputs/gene_metadata.tsv
+frozen_inputs/feasibility_v7/inputs/cell_metadata.tsv
+
+# Local source downloads and caches
+data/*
+!data/README.md
+**/source_cache/
+
+# Reproduction outputs
+rerun/
+validation/_work/
+
+# Python / R / OS
+__pycache__/
+*.py[cod]
+.Rhistory
+.RData
+.DS_Store
+Thumbs.db
+
+# Local environments and secrets
+.venv/
+.env
+*.pem
+*.key

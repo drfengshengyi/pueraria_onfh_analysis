@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "<WORK>/application_v8/inputs/GSE226627_gene_log2response_identifiers_v2.tsv.gz": {
+      "sha256": "9ceb0f03e7ba5b01b9eeb93283284e02670573f6b7ce26aee468d274ed567bf7",
+      "bytes": 370481
+    },
+    "<WORK>/application_v8/inputs/GSE226627_response_metadata.tsv": {
+      "sha256": "ea6e4ec0957f138bdac355b38819e0e5fbfd52dcbf50bdc51044f89292f063f3",
+      "bytes": 1441
+    },
+    "<WORK>/feasibility_v7/results/state_01/program_gene_weights.tsv": {
+      "sha256": "f96bdd394c61f46992a0c03664473fd9bc7734a3fce44645df74a670e7d125dd",
+      "bytes": 674654
+    },
+    "<WORK>/feasibility_v7/inputs/frozen_candidate_genes.tsv": {
+      "sha256": "7cbb8200a5606ff51c8fdadac81e7514b4b88d773995062e59acdcb65de46849",
+      "bytes": 6984
+    }
+  },
+  "unit": "published aggregate log2 response, not biological replicates",
+  "programs": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "definitions": [
+    "top100",
+    "all_weights"
+  ],
+  "missing": "NaN and absent genes excluded with exact weight coverage; no zero filling",
+  "background": "Per-compound mean over observed frozen program-feature genes",
+  "statistics": "No p-values or replicate-level uncertainty",
+  "metadata": "<WORK>/application_v8/inputs/GSE226627_response_metadata.tsv",
+  "cell_context": "See mandatory source metadata; not presumed bone endothelium",
+  "interpretation": "Cross-context compound transcriptional response, not target mediation or ONFH prevention"
+}

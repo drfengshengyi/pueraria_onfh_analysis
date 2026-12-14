@@ -1,0 +1,97 @@
+definition	program	baseline	program_positive_genes	baseline_genes	overlap_genes	overlap_symbols	jaccard
+top100	P1	inflammatory_adhesion	100	8	0		0.0
+top100	P1	barrier_junction	100	7	0		0.0
+top100	P1	angiogenic_response	100	7	0		0.0
+top100	P1	flow_homeostasis	100	6	0		0.0
+top100	P1	oxidative_response	100	7	0		0.0
+top100	P1	hypoxia_glycolysis	100	8	0		0.0
+top100	P1	unfolded_protein_response	100	8	0		0.0
+top100	P1	mitochondrial_respiration	100	9	0		0.0
+top100	P2	inflammatory_adhesion	100	8	1	SELP	0.009345794392523364
+top100	P2	barrier_junction	100	7	0		0.0
+top100	P2	angiogenic_response	100	7	0		0.0
+top100	P2	flow_homeostasis	100	6	3	KLF2|PLPP3|THBD	0.02912621359223301
+top100	P2	oxidative_response	100	7	0		0.0
+top100	P2	hypoxia_glycolysis	100	8	0		0.0
+top100	P2	unfolded_protein_response	100	8	0		0.0
+top100	P2	mitochondrial_respiration	100	9	0		0.0
+top100	P3	inflammatory_adhesion	100	8	4	CXCL8|ICAM1|SELE|TNFAIP3	0.038461538461538464
+top100	P3	barrier_junction	100	7	0		0.0
+top100	P3	angiogenic_response	100	7	0		0.0
+top100	P3	flow_homeostasis	100	6	2	PLPP3|THBD	0.019230769230769232
+top100	P3	oxidative_response	100	7	1	SOD2	0.009433962264150943
+top100	P3	hypoxia_glycolysis	100	8	1	NDRG1	0.009345794392523364
+top100	P3	unfolded_protein_response	100	8	1	HSPA5	0.009345794392523364
+top100	P3	mitochondrial_respiration	100	9	0		0.0
+top100	P4	inflammatory_adhesion	100	8	3	CCL2|ICAM1|SELE	0.02857142857142857
+top100	P4	barrier_junction	100	7	0		0.0
+top100	P4	angiogenic_response	100	7	0		0.0
+top100	P4	flow_homeostasis	100	6	3	KLF2|KLF4|THBD	0.02912621359223301
+top100	P4	oxidative_response	100	7	0		0.0
+top100	P4	hypoxia_glycolysis	100	8	0		0.0
+top100	P4	unfolded_protein_response	100	8	0		0.0
+top100	P4	mitochondrial_respiration	100	9	0		0.0
+top100	P5	inflammatory_adhesion	100	8	0		0.0
+top100	P5	barrier_junction	100	7	1	CLDN5	0.009433962264150943
+top100	P5	angiogenic_response	100	7	0		0.0
+top100	P5	flow_homeostasis	100	6	1	KLF2	0.009523809523809525
+top100	P5	oxidative_response	100	7	0		0.0
+top100	P5	hypoxia_glycolysis	100	8	0		0.0
+top100	P5	unfolded_protein_response	100	8	1	HERPUD1	0.009345794392523364
+top100	P5	mitochondrial_respiration	100	9	0		0.0
+top100	P6	inflammatory_adhesion	100	8	0		0.0
+top100	P6	barrier_junction	100	7	2	CLDN5|ROBO4	0.01904761904761905
+top100	P6	angiogenic_response	100	7	2	APLNR|KDR	0.01904761904761905
+top100	P6	flow_homeostasis	100	6	0		0.0
+top100	P6	oxidative_response	100	7	0		0.0
+top100	P6	hypoxia_glycolysis	100	8	0		0.0
+top100	P6	unfolded_protein_response	100	8	1	HSPA5	0.009345794392523364
+top100	P6	mitochondrial_respiration	100	9	0		0.0
+all_weights	P1	inflammatory_adhesion	1214	8	4	CXCL8|SELE|SELP|TNFAIP3	0.003284072249589491
+all_weights	P1	barrier_junction	1214	7	1	ROBO4	0.000819672131147541
+all_weights	P1	angiogenic_response	1214	7	2	APLNR|KDR	0.0016406890894175555
+all_weights	P1	flow_homeostasis	1214	6	1	KLF2	0.0008203445447087777
+all_weights	P1	oxidative_response	1214	7	1	SOD2	0.000819672131147541
+all_weights	P1	hypoxia_glycolysis	1214	8	1	NDRG1	0.000819000819000819
+all_weights	P1	unfolded_protein_response	1214	8	2	HERPUD1|PDIA4	0.001639344262295082
+all_weights	P1	mitochondrial_respiration	1214	9	0		0.0
+all_weights	P2	inflammatory_adhesion	1374	8	4	SELE|SELP|TNFAIP3|VCAM1	0.002902757619738752
+all_weights	P2	barrier_junction	1374	7	2	ROBO4|TEK	0.0014503263234227702
+all_weights	P2	angiogenic_response	1374	7	2	APLNR|KDR	0.0014503263234227702
+all_weights	P2	flow_homeostasis	1374	6	6	ASS1|KLF2|KLF4|NOS3|PLPP3|THBD	0.004366812227074236
+all_weights	P2	oxidative_response	1374	7	2	NQO1|SOD2	0.0014503263234227702
+all_weights	P2	hypoxia_glycolysis	1374	8	1	NDRG1	0.000724112961622013
+all_weights	P2	unfolded_protein_response	1374	8	3	HERPUD1|HSPA5|PDIA4	0.002175489485134155
+all_weights	P2	mitochondrial_respiration	1374	9	0		0.0
+all_weights	P3	inflammatory_adhesion	1324	8	7	CCL2|CXCL8|ICAM1|SELE|SELP|TNFAIP3|VCAM1	0.005283018867924529
+all_weights	P3	barrier_junction	1324	7	2	ROBO4|TEK	0.0015048908954100827
+all_weights	P3	angiogenic_response	1324	7	2	APLNR|KDR	0.0015048908954100827
+all_weights	P3	flow_homeostasis	1324	6	5	ASS1|KLF4|NOS3|PLPP3|THBD	0.0037735849056603774
+all_weights	P3	oxidative_response	1324	7	1	SOD2	0.0007518796992481203
+all_weights	P3	hypoxia_glycolysis	1324	8	2	ADM|NDRG1	0.0015037593984962407
+all_weights	P3	unfolded_protein_response	1324	8	3	HERPUD1|HSPA5|PDIA4	0.002257336343115124
+all_weights	P3	mitochondrial_respiration	1324	9	0		0.0
+all_weights	P4	inflammatory_adhesion	1261	8	6	CCL2|ICAM1|SELE|SELP|TNFAIP3|VCAM1	0.004750593824228029
+all_weights	P4	barrier_junction	1261	7	3	CLDN5|ROBO4|TEK	0.0023715415019762848
+all_weights	P4	angiogenic_response	1261	7	2	APLNR|KDR	0.001579778830963665
+all_weights	P4	flow_homeostasis	1261	6	5	ASS1|KLF2|KLF4|PLPP3|THBD	0.003961965134706815
+all_weights	P4	oxidative_response	1261	7	2	NQO1|SOD2	0.001579778830963665
+all_weights	P4	hypoxia_glycolysis	1261	8	2	ADM|NDRG1	0.0015785319652722968
+all_weights	P4	unfolded_protein_response	1261	8	2	HERPUD1|HSPA5	0.0015785319652722968
+all_weights	P4	mitochondrial_respiration	1261	9	0		0.0
+all_weights	P5	inflammatory_adhesion	1328	8	1	CCL2	0.000749063670411985
+all_weights	P5	barrier_junction	1328	7	3	CLDN5|ROBO4|TEK	0.0022522522522522522
+all_weights	P5	angiogenic_response	1328	7	1	KDR	0.0007496251874062968
+all_weights	P5	flow_homeostasis	1328	6	6	ASS1|KLF2|KLF4|NOS3|PLPP3|THBD	0.004518072289156626
+all_weights	P5	oxidative_response	1328	7	2	NQO1|SOD2	0.0015003750937734434
+all_weights	P5	hypoxia_glycolysis	1328	8	1	NDRG1	0.000749063670411985
+all_weights	P5	unfolded_protein_response	1328	8	3	HERPUD1|HSPA5|PDIA4	0.002250562640660165
+all_weights	P5	mitochondrial_respiration	1328	9	0		0.0
+all_weights	P6	inflammatory_adhesion	1337	8	0		0.0
+all_weights	P6	barrier_junction	1337	7	3	CLDN5|ROBO4|TEK	0.0022371364653243847
+all_weights	P6	angiogenic_response	1337	7	2	APLNR|KDR	0.0014903129657228018
+all_weights	P6	flow_homeostasis	1337	6	5	ASS1|KLF2|KLF4|NOS3|PLPP3	0.0037369207772795215
+all_weights	P6	oxidative_response	1337	7	2	NQO1|SOD2	0.0014903129657228018
+all_weights	P6	hypoxia_glycolysis	1337	8	2	ADM|NDRG1	0.0014892032762472078
+all_weights	P6	unfolded_protein_response	1337	8	3	HERPUD1|HSPA5|PDIA4	0.0022354694485842027
+all_weights	P6	mitochondrial_respiration	1337	9	0		0.0

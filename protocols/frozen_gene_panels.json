@@ -1,0 +1,168 @@
+{
+  "subtype": {
+    "arterial": [
+      "EFNB2",
+      "SOX17",
+      "GJA4",
+      "GJA5",
+      "BMX",
+      "HEY1",
+      "SEMA3G"
+    ],
+    "capillary": [
+      "CA4",
+      "RGCC",
+      "EMCN",
+      "KDR",
+      "PLVAP",
+      "GPIHBP1",
+      "RAMP2"
+    ],
+    "venous": [
+      "ACKR1",
+      "NR2F2",
+      "EPHB4",
+      "SELP",
+      "VWF"
+    ],
+    "lymphatic": [
+      "PROX1",
+      "PDPN",
+      "LYVE1",
+      "CCL21",
+      "FLT4"
+    ]
+  },
+  "functional": {
+    "inflammatory_adhesion": [
+      "SELE",
+      "SELP",
+      "ICAM1",
+      "VCAM1",
+      "NFKBIA",
+      "TNFAIP3",
+      "CCL2",
+      "CXCL8"
+    ],
+    "barrier_junction": [
+      "CDH5",
+      "CLDN5",
+      "ESAM",
+      "TJP1",
+      "OCLN",
+      "ROBO4",
+      "TEK"
+    ],
+    "angiogenic_response": [
+      "KDR",
+      "FLT1",
+      "ANGPT2",
+      "DLL4",
+      "ESM1",
+      "PGF",
+      "APLNR"
+    ],
+    "flow_homeostasis": [
+      "KLF2",
+      "KLF4",
+      "NOS3",
+      "THBD",
+      "ASS1",
+      "PLPP3"
+    ],
+    "oxidative_response": [
+      "HMOX1",
+      "NQO1",
+      "GCLM",
+      "GCLC",
+      "SOD2",
+      "TXNRD1",
+      "PRDX1"
+    ],
+    "hypoxia_glycolysis": [
+      "VEGFA",
+      "ADM",
+      "EGLN3",
+      "BNIP3",
+      "NDRG1",
+      "SLC2A1",
+      "LDHA",
+      "PDK1"
+    ],
+    "unfolded_protein_response": [
+      "XBP1",
+      "HSPA5",
+      "ATF4",
+      "DDIT3",
+      "HERPUD1",
+      "DNAJB9",
+      "HSP90B1",
+      "PDIA4"
+    ],
+    "mitochondrial_respiration": [
+      "NDUFA1",
+      "NDUFB8",
+      "SDHB",
+      "UQCRC1",
+      "UQCRC2",
+      "COX4I1",
+      "COX5A",
+      "ATP5F1A",
+      "ATP5F1B"
+    ],
+    "immediate_early_stress": [
+      "FOS",
+      "JUN",
+      "JUNB",
+      "DUSP1",
+      "IER2",
+      "ATF3",
+      "HSPA1A",
+      "HSPA1B"
+    ],
+    "cell_cycle": [
+      "MKI67",
+      "TOP2A",
+      "STMN1",
+      "UBE2C",
+      "TYMS",
+      "PCNA",
+      "CENPF"
+    ]
+  },
+  "excluded_candidate_genes": [
+    "AKR1B1",
+    "AKR1B10",
+    "ALDH1A1",
+    "ALDH1A2",
+    "ALDH1A3",
+    "ALDH1B1",
+    "ALDH2",
+    "ALDH3A1",
+    "AMY1A",
+    "AR",
+    "CA1",
+    "CA12",
+    "CA2",
+    "CA4",
+    "CA7",
+    "CYP19A1",
+    "EGFR",
+    "ESR1",
+    "ESR2",
+    "HDAC6",
+    "HSD17B1",
+    "HSD17B2",
+    "IL2",
+    "MAOA",
+    "MAOB",
+    "PPARA",
+    "PPARG",
+    "PSMB5",
+    "RACGAP1",
+    "TTR",
+    "UGT1A1",
+    "XDH"
+  ],
+  "status": "predefined heuristic interpretation panels, not validated functional activity assays"
+}

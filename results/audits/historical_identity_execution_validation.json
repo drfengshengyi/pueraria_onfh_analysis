@@ -1,0 +1,31 @@
+{
+  "main_cells": 2437,
+  "donor_cells": {
+    "onfh1": 1196,
+    "onfh2": 50,
+    "onfh3": 362,
+    "onfh4": 48,
+    "onfh5": 516,
+    "onfh6": 265
+  },
+  "marker_count": 25,
+  "all_requested_markers_present": true,
+  "counts_hash_matches_v7": true,
+  "matrix_total_counts_match_metadata": true,
+  "cell_join_one_to_one": true,
+  "all_original_v8_effects_reproduced": true,
+  "strict_subset_cells": 159,
+  "strict_subset_within_original_arterial": true,
+  "original_detailed_subtype_labels_in_supplied_inputs": false,
+  "original_author_label_available": "author_endothelial boolean only",
+  "protocol_sha256": "1e9918a082e6efa45f2d17b10be5a0cc06308f35b86ae476da87bb3ff8ada5e6",
+  "script_sha256": "62c5e67e0bc44f71e71182a583e0646e5ab8ba0052ddc7b3f9b5907d0fb31d33",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "no_program_refit": true,
+  "no_new_identity_labels": true,
+  "independent_anatomical_validation": false
+}

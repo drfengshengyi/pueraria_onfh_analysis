@@ -1,0 +1,22 @@
+[
+  {
+    "path": "inputs/counts.mtx",
+    "bytes": 116702867,
+    "sha256": "e94f5d84cb45aab0718d8ce8464e94f4db947ee55206ff9527b752f35b8ca46f"
+  },
+  {
+    "path": "inputs/gene_metadata.tsv",
+    "bytes": 952702,
+    "sha256": "281bf51eabc4615a4e52fb576e5d600c0b1da96180c579fdb91f6287ce918778"
+  },
+  {
+    "path": "inputs/cell_metadata.tsv",
+    "bytes": 1291863,
+    "sha256": "90544e90abe3bda8c2b049387c6928669dd1ab57c2be42f0f38778cfb19488e6"
+  },
+  {
+    "path": "inputs/frozen_candidate_genes.tsv",
+    "bytes": 6984,
+    "sha256": "7cbb8200a5606ff51c8fdadac81e7514b4b88d773995062e59acdcb65de46849"
+  }
+]

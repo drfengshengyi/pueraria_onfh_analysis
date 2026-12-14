@@ -1,0 +1,1 @@
+{"status": "PASSED", "remote_files_verified": 23, "direct_scores_verified": 1120, "maximum_direct_score_difference": 2.7200464103316335e-15, "correction_families_verified": 4, "method": "direct original-matrix weighted or panel mean; independent reverse-rank q calculation", "additional_scientific_analysis": false}

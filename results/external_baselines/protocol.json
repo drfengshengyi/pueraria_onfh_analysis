@@ -1,0 +1,69 @@
+{
+  "status": "FROZEN_BEFORE_V16_COMPARISON",
+  "started_utc": "2026-12-02T03:16:09Z",
+  "followup_after_existing_NMF_external_results": true,
+  "arguments": {
+    "v7_root": "<WORK>/feasibility_v7",
+    "out": "<WORK>/review_revision_v16/external_baselines/results_01"
+  },
+  "protocol": "# 外部程序与固定功能面板比较：冻结执行方案\n\n本方案于读取本轮比较结果前固定，依据v11《外部比较准备方案》实施。它是看到v7/v8已有NMF响应后的应用增量分析，不作为事前独立验证。全部结果按相同规则保留。\n\n1. 输入为v7冻结6程序载荷、预定义功能面板、候选排除表、发现计数和细胞/基因元数据，以及GSE60332和GSE206927已处理矩阵。逐文件记录SHA-256并与v11四个核心输入哈希核对。旧文件只读。\n2. 使用8个功能面板，排除immediate_early_stress、cell_cycle；继续排除32候选。各基线保持原基因集合，在实际观测成员内等权评分。NMF保持原始冻结载荷，top100为主定义、all_weights为敏感性，top100在外部覆盖筛选前选定。\n3. 共同全集为1,500个冻结NMF特征和8面板基因的并集，须为1,535基因。每个外部数据集仅使用实际观测部分。共同背景是这些观测基因的等权平均。新中心化命名union1535_centered，旧NMF背景结果不覆盖。权重覆盖≥0.60为可评价标记，所有行仍完整导出。\n4. 每个权重定义含6程序+8基线=14表示。各表示原始评分为观测内归一化权重乘表达/响应；同时报告共同背景中心化、覆盖、有效基因数、权重集中程度、程序与基线基因交集。GSE60332为8供者配对log2比值；GSE206927为组平均log2(TPM+1)的KD−NC差，普通/oxLDL各一对比；保留12份样本评分，不作未获供者信息支持的重复推断。\n5. 匹配层延用v8实现：GSE60332使用6名发现供者等权的平均log1p(CP10K)与检出率，GSE206927使用6份NC均值/检出率；表达5分位×检出3分位，重复切点合并，小于20基因的层按冻结规则合并。共同全集改变后重新计算分位层，不根据处理响应选择层。\n6. 在每层置换完整权重向量（含零），固定2,000次、种子20261201；两个数据集使用SeedSequence的固定子序列。每个数据集内同一映射由全部14表示及两种定义共享，PPARG两对比也共享。保持层内权重多重集合、非零数及总和。沿用v8双侧等尾加一经验p公式，原始与新中心化只平移同一常数，必须具有相同参考p和百分位。\n7. 每个定义对14表示×3对比=42个不同条件参考假设作BH及BY校正，原始/中心化不重复计数。不得把较小q值直接解释为表示优越性或生物重复显著性。\n8. GSE60332对各表示原始及共同背景中心化响应分别枚举2^8=256个供者符号模式；统计量为绝对均值，完全枚举不加一。每个NMF定义下14表示×2响应=28项供者检验作BH，并补充BY。其解释以独立供者及零假设下差值符号可交换/对称为条件。\n9. 主要验收：1,535并集、8基线完整且排除候选、NMF原始逐样本评分复现v7（atol=1e-10, rtol=1e-8）、旧背景中心化复现、共同背景平移恒等、联合置换结构保持、每定义42与28校正族完整、全部逐供者/逐样本和缺失覆盖保留。既有值不因新背景而覆盖。\n10. 输出完整结果、协议/输入/软件版本哈希、数值审计、可复现图和简洁解释。只有全部必要审计通过后进入正文；记录任何输入、程序或结果不一致，不以显著性修改阈值或方案。\n\n实现复用文件：specificity_core_v8.py，复制自v8 external_program_specificity.py，SHA-256=2e216331c1db93e5b351f3c6c6a9090b8cd9602f3582bbefdca4dd5c09237f05。单目录执行包包含该只读核心副本、run_external_baselines.py、本协议及测试/绘图脚本。\n",
+  "protocol_sha256": "76495462210eb746e1ecd02c50c46f1ac1903fa73d4b7a9a5c3700f13ec4cee8",
+  "script_sha256": "db86988d1ad7dbc7720fefaffd2c34847cecc5259669926ec7caa833f303703c",
+  "core_sha256": "2e216331c1db93e5b351f3c6c6a9090b8cd9602f3582bbefdca4dd5c09237f05",
+  "inputs": {
+    "weights": {
+      "path": "<WORK>/feasibility_v7/results/state_01/program_gene_weights.tsv",
+      "bytes": 674654,
+      "sha256": "f96bdd394c61f46992a0c03664473fd9bc7734a3fce44645df74a670e7d125dd"
+    },
+    "panels": {
+      "path": "<WORK>/feasibility_v7/results/state_01/predefined_gene_sets.json",
+      "bytes": 2493,
+      "sha256": "6e5f1bf7a6098133d7dded9dff376c0ea6d3d1c0019b5770fb3ac5f2915e015f"
+    },
+    "bone": {
+      "path": "<WORK>/feasibility_v7/inputs/GSE60332_gene_log2ratio.tsv.gz",
+      "bytes": 996021,
+      "sha256": "0eae60d8b98dbf4de9b33a19d7146544769e4a5863c959ca9d32386a6446937d"
+    },
+    "pparg": {
+      "path": "<WORK>/feasibility_v7/inputs/GSE206927_gene_tpm.tsv.gz",
+      "bytes": 804240,
+      "sha256": "89fef4cdd172b5c7c322eb6a7e1457e33c44b33148e04baf0aa199b220fbade6"
+    },
+    "candidates": {
+      "path": "<WORK>/feasibility_v7/inputs/frozen_candidate_genes.tsv",
+      "bytes": 6984,
+      "sha256": "7cbb8200a5606ff51c8fdadac81e7514b4b88d773995062e59acdcb65de46849"
+    },
+    "counts": {
+      "path": "<WORK>/feasibility_v7/inputs/counts.mtx",
+      "bytes": 116702867,
+      "sha256": "e94f5d84cb45aab0718d8ce8464e94f4db947ee55206ff9527b752f35b8ca46f"
+    },
+    "genes": {
+      "path": "<WORK>/feasibility_v7/inputs/gene_metadata.tsv",
+      "bytes": 952702,
+      "sha256": "281bf51eabc4615a4e52fb576e5d600c0b1da96180c579fdb91f6287ce918778"
+    },
+    "cells": {
+      "path": "<WORK>/feasibility_v7/inputs/cell_metadata.tsv",
+      "bytes": 1291863,
+      "sha256": "90544e90abe3bda8c2b049387c6928669dd1ab57c2be42f0f38778cfb19488e6"
+    },
+    "previous_scores": {
+      "path": "<WORK>/feasibility_v7/results/external_bridge_01/program_scores_by_sample.tsv",
+      "bytes": 78980,
+      "sha256": "beaf280cb2c5acb1d9296d69d2ffef82f992e0e9f766aa2164a289b7d0dc753f"
+    }
+  },
+  "permutations": 2000,
+  "seed": 20261201,
+  "min_coverage": 0.6,
+  "software": {
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35"
+  }
+}

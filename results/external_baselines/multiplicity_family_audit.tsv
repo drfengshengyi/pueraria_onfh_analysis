@@ -1,0 +1,5 @@
+test	definition	hypotheses	correction	raw_centered_counted_once
+conditional_reference	top100	42	BH/BY	True
+conditional_reference	all_weights	42	BH/BY	True
+paired_donor_sign_flip	top100	28	BH/BY	False
+paired_donor_sign_flip	all_weights	28	BH/BY	False

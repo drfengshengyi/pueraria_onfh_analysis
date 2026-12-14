@@ -1,0 +1,10 @@
+test_28_donor_family_separates_weight_definitions (__main__.FrozenComparisonChecks.test_28_donor_family_separates_weight_definitions) ... ok
+test_42_family_does_not_double_count_centering (__main__.FrozenComparisonChecks.test_42_family_does_not_double_count_centering) ... ok
+test_bh_known_values (__main__.FrozenComparisonChecks.test_bh_known_values) ... ok
+test_joint_null_and_translation_invariance (__main__.FrozenComparisonChecks.test_joint_null_and_translation_invariance) ... ok
+test_sign_flip_known_complete_enumeration (__main__.FrozenComparisonChecks.test_sign_flip_known_complete_enumeration) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.136s
+
+OK

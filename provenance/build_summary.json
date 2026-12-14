@@ -1,0 +1,13 @@
+{
+  "repository": "pueraria_onfh_analysis",
+  "file_count_at_build_excluding_this_summary": 153,
+  "total_bytes_at_build_excluding_this_summary": 20554314,
+  "original_scientific_files": 24,
+  "included_small_inputs": 13,
+  "indexed_result_tables": 49,
+  "sanitized_public_files": 15,
+  "large_discovery_inputs_included": false,
+  "license_added": false,
+  "github_uploaded": false,
+  "note": "Assembly only. Current numerical validation is run separately and was not claimed by this build step."
+}

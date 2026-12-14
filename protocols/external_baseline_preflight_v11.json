@@ -1,0 +1,27 @@
+{
+  "status": "INPUT_PREFLIGHT_ONLY",
+  "comparison_executed": false,
+  "baseline_count": 8,
+  "existing_nmf_universe_size": 1500,
+  "comparison_union_size": 1535,
+  "inputs": [
+    {
+      "path": "E:\\人工智能+医学\\ONFH_骨内皮计算研究\\execution_v7_feasibility\\cloud_snapshot_01\\results\\state_01\\predefined_gene_sets.json",
+      "sha256": "6e5f1bf7a6098133d7dded9dff376c0ea6d3d1c0019b5770fb3ac5f2915e015f"
+    },
+    {
+      "path": "E:\\人工智能+医学\\ONFH_骨内皮计算研究\\execution_v7_feasibility\\cloud_snapshot_01\\results\\state_01\\program_gene_weights.tsv",
+      "sha256": "f96bdd394c61f46992a0c03664473fd9bc7734a3fce44645df74a670e7d125dd"
+    },
+    {
+      "path": "E:\\人工智能+医学\\ONFH_骨内皮计算研究\\execution_v7_feasibility\\evidence\\processed\\GSE60332_gene_log2ratio.tsv.gz",
+      "sha256": "0eae60d8b98dbf4de9b33a19d7146544769e4a5863c959ca9d32386a6446937d"
+    },
+    {
+      "path": "E:\\人工智能+医学\\ONFH_骨内皮计算研究\\execution_v7_feasibility\\evidence\\processed\\GSE206927_gene_tpm.tsv.gz",
+      "sha256": "89fef4cdd172b5c7c322eb6a7e1457e33c44b33148e04baf0aa199b220fbade6"
+    }
+  ],
+  "matrices_present": true,
+  "counts_present": true
+}

@@ -1,0 +1,34 @@
+{
+  "version": "v16_identity_marker_audit_1",
+  "frozen_date": "2026-12-01",
+  "frozen_before_count_matrix_analysis": true,
+  "scope": "2437 frozen main ONFH cells, six donors; existing LODO identity and P3 usage; no refit or new cell labels",
+  "purpose": "Describe marker support and overlap between identity nomenclatures; assess one stricter internal arterial gate",
+  "detection": "original integer count > 0",
+  "expression": "log1p(count * 10000 / all-gene total counts), mean includes zeros among retained cells",
+  "groups": {
+    "arterial_original": ["EFNB2", "SOX17", "GJA4", "GJA5", "BMX", "HEY1", "SEMA3G"],
+    "arterial_core3": ["SEMA3G", "GJA4", "BMX"],
+    "arterial_additional_2026": ["VEGFC", "SOX13"],
+    "type_R_2026": ["AQP1", "FMO2", "APLNR"],
+    "type_H_2026": ["RAMP3", "SELP", "TSPAN12"],
+    "type_L_2026": ["CD55", "CTSL", "VCAM1"],
+    "lymphatic_core4": ["PROX1", "PDPN", "LYVE1", "CCL21"],
+    "lymphatic_original": ["PROX1", "PDPN", "LYVE1", "CCL21", "FLT4"],
+    "ACKR1_2022": ["ACKR1"]
+  },
+  "sources": {
+    "2022": "https://doi.org/10.1038/s42003-022-03271-6",
+    "2026": "https://link.springer.com/article/10.1186/s13062-026-00774-8",
+    "original_identity": "execution_v7_feasibility/state/run_state_feasibility.py SUBTYPES"
+  },
+  "circularity": "Original classifier markers are rule-consistency evidence only. Additional markers are complementary expression checks, not independent labels or anatomical validation. Type R/H/L signatures do not define mutually exclusive identities here.",
+  "strict_arterial_subset": "Existing heldout_heuristic_subtype == arterial AND detection of at least 2 of SEMA3G/GJA4/BMX",
+  "why_sensitivity": "All three core markers were in the original classifier, which only required >=2 of seven arterial markers. The stricter gate evaluates within-rule sensitivity, not independent validation. Threshold frozen before matrix analysis; no alternative threshold selected after results.",
+  "association": "PPARG log1p CP10k versus frozen LODO P3 usage; within-donor partial Spearman; ranks residualized with intercept and existing v8 covariates",
+  "covariates": ["log1p_umi", "log1p_genes", "percent_mt", "subtype_arterial", "subtype_capillary", "subtype_venous", "subtype_lymphatic", "function_immediate_early_stress", "function_cell_cycle"],
+  "association_gate": "n>=20, PPARG-detected n>=5, detection fraction>=0.10, P3 LODO cosine>=0.5, finite adjusted rho",
+  "summary": "Donor-equal median and counts by sign; retain all excluded donors and reasons; common-donor paired comparison; no cell-level p values",
+  "label_policy": "Use original author subtype labels only if supplied in frozen inputs; author_endothelial is only a boolean and cannot be relabeled as ACKR1/type R/H/L classes",
+  "originals": "Read-only; write only identity_check and S4_identity_* supplementary artifacts"
+}

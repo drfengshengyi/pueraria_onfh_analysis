@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "responses": {
+    "rows": 24,
+    "keys": [
+      "compound",
+      "program",
+      "definition"
+    ],
+    "numeric_values_compared": 240,
+    "maximum_absolute_difference": 1.1102230246251565e-16,
+    "numeric_tolerance": {
+      "atol": 1e-12,
+      "rtol": 1e-10
+    },
+    "nonnumeric_columns_exact": true
+  },
+  "gene_contributions": {
+    "rows": 14768,
+    "keys": [
+      "compound",
+      "program",
+      "definition",
+      "gene"
+    ],
+    "numeric_values_compared": 44304,
+    "maximum_absolute_difference": 0.0,
+    "numeric_tolerance": {
+      "atol": 1e-12,
+      "rtol": 1e-10
+    },
+    "nonnumeric_columns_exact": true
+  },
+  "comparison": "Numeric values and keys, not gzip bytes or floating-point text formatting",
+  "metadata_version_note": "The historical protocol records a 1441-byte metadata file (ea6e4ec...); the packaged/current table is 1553 bytes (732b3bca...). The matrix and scientific weights have matching hashes. Metadata is hashed but not read for numeric scoring."
+}

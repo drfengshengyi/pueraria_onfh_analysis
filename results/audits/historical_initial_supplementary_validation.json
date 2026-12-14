@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": {
+    "source_copies_exact": true,
+    "indexed_table_files_exist": true,
+    "indexed_row_counts_match": true,
+    "all96_unique": true,
+    "focus_values_source_preserved": true,
+    "decision_copy_identical": true,
+    "overlap_rows48": true,
+    "top100_rows600": true,
+    "full_weights_rows9000": true
+  },
+  "max_trace_float_absolute_difference": 1.1102230246251565e-16,
+  "copied_source_files": 51,
+  "indexed_tables": 31,
+  "scientific_models_executed_in_this_task": false,
+  "new_external_results_included": false,
+  "reserved_parallel_analysis_groups": [
+    "S3",
+    "S4"
+  ],
+  "author_metadata_completion": "pending_author_verification"
+}

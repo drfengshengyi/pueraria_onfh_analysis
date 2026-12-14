@@ -1,0 +1,63 @@
+{
+  "GSE60332": {
+    "mean_edges": [
+      0.007321328286241068,
+      0.26288532220752087,
+      0.3271406105813753,
+      0.4025107150453136,
+      0.5449692201756613,
+      2.4340386291156033
+    ],
+    "detection_edges": [
+      0.0064845727509073095,
+      0.3474473169610456,
+      0.4547233578491471,
+      0.8699284868867566
+    ],
+    "original_strata": 10,
+    "final_strata": 8,
+    "minimum_requested_size": 20,
+    "merges": [
+      {
+        "step": 1,
+        "source": 9,
+        "target": 6,
+        "source_size": 7,
+        "target_size": 17,
+        "new_key": 6,
+        "new_size": 24,
+        "centroid_distance": 0.25
+      },
+      {
+        "step": 2,
+        "source": 13,
+        "target": 10,
+        "source_size": 8,
+        "target_size": 78,
+        "new_key": 10,
+        "new_size": 86,
+        "centroid_distance": 0.25
+      }
+    ],
+    "source": "six discovery donors equally weighted"
+  },
+  "GSE206927": {
+    "mean_edges": [
+      0.0,
+      3.5781916515844006,
+      4.491629017887746,
+      5.335719793115941,
+      6.330112254685782,
+      12.657653750839302
+    ],
+    "detection_edges": [
+      0.0,
+      1.0
+    ],
+    "original_strata": 5,
+    "final_strata": 5,
+    "minimum_requested_size": 20,
+    "merges": [],
+    "source": "six NC samples"
+  }
+}

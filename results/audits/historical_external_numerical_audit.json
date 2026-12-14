@@ -1,0 +1,30 @@
+{
+  "status": "COMPLETED",
+  "completed_utc": "2026-12-02T03:16:31Z",
+  "nmf_universe": 1500,
+  "common_union": 1535,
+  "representations": 14,
+  "baseline_count": 8,
+  "definitions": [
+    "top100",
+    "all_weights"
+  ],
+  "conditional_hypotheses_per_definition": 42,
+  "conditional_rows": 168,
+  "donor_hypotheses_per_definition": 28,
+  "donor_rows": 56,
+  "sample_rows": 1120,
+  "NMF_score_reproduction_rows": 480,
+  "NMF_maximum_absolute_difference": 6.217248937900877e-15,
+  "all_NMF_scores_reproduced": true,
+  "all_translation_checks_passed": true,
+  "baseline_scores_and_null_shared_across_definitions": true,
+  "minimum_weight_coverage": 0.7777777777777778,
+  "coverage_below_060_rows": 0,
+  "permutations": 2000,
+  "seed": 20261201,
+  "original_inputs_read_only": true,
+  "no_NMF_refit": true,
+  "no_PPARG_donor_inference": true,
+  "protocol_unchanged_for_results": true
+}
