@@ -1,13 +1,20 @@
 {
   "repository": "pueraria_onfh_analysis",
-  "file_count_at_build_excluding_this_summary": 153,
-  "total_bytes_at_build_excluding_this_summary": 20554314,
+  "supplement": "v24",
+  "base_commit": "3e2eb0e860309638cbbe1291fc277dbf80e80a7e",
+  "file_count_at_build_excluding_this_summary": 198,
+  "total_bytes_at_build_excluding_this_summary": 21741186,
   "original_scientific_files": 24,
-  "included_small_inputs": 13,
-  "indexed_result_tables": 49,
-  "sanitized_public_files": 15,
+  "supplement_scripts": 4,
+  "included_small_inputs": 24,
+  "indexed_result_tables": 61,
+  "indexed_data_rows": 79746,
+  "supplement_files_verified": 78,
   "large_discovery_inputs_included": false,
   "license_added": false,
-  "github_uploaded": false,
-  "note": "Assembly only. Current numerical validation is run separately and was not claimed by this build step."
+  "validation": [
+    "validation/static_check.json",
+    "validation/repository_validation.json",
+    "validation/v24_recalculation.tsv"
+  ]
 }

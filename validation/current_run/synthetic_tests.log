@@ -5,6 +5,6 @@ test_joint_null_and_translation_invariance (__main__.FrozenComparisonChecks.test
 test_sign_flip_known_complete_enumeration (__main__.FrozenComparisonChecks.test_sign_flip_known_complete_enumeration) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.136s
+Ran 5 tests in 0.095s
 
 OK

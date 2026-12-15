@@ -1,0 +1,7 @@
+# Versions recorded by the original scientific run, not freshly installed here.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+# threadpoolctl was used; its exact version was not stored in the run protocol.
+threadpoolctl

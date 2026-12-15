@@ -1,21 +1,16 @@
-# 来源与公开副本处理
+# 文件来源与版本
 
-## 原科学脚本
+## v24 随稿文件
 
-`scientific_scripts.tsv` 列出原科学脚本在新仓库中的路径、字节数和 SHA-256。Python/R 科学实现均从恢复的研究归档逐字节复制；没有用文稿生成脚本替代分析代码，也没有为“便于展示”改写科学公式。
+[v24_SHA256.txt](v24_SHA256.txt) 列出补充包的 78 个文件。原包的 `README.txt` 在本仓库中对应 [docs/supplement_v24.txt](../docs/supplement_v24.txt)，清单中仅调整了该路径。原包 `Supplementary_Tables_S1-S9.zip` 的 SHA-256 为 `0c5e6106b9e5c17dddf1c980bb59baf9cdf075364de63060d4df49d1bce33d96`。
 
-## 输入与结果
+- [scientific_scripts.tsv](scientific_scripts.tsv) 记录 24 个原分析脚本和 4 个随稿复算脚本的路径、大小与 SHA-256。
+- [inputs.tsv](inputs.tsv) 记录 `frozen_inputs/` 的 13 份输入、`reproduce/inputs/` 的 11 份衍生输入及 3 份需从公开来源准备的发现队列文件。
+- [result_tables.tsv](result_tables.tsv) 记录 61 张表的行数、大小和哈希。S1d 和 S1e 沿用首版已脱敏的缓存路径。`original_sha256` 对应各行所列的源归档，核对现行随稿表请用 `sha256` 列。
+- [metadata_version_note.md](metadata_version_note.md) 说明冻结的成分评分输入与 S6g 实验注释之间的差别。
 
-- `inputs.tsv`：16 个完整复现输入，其中 13 个小型输入随仓库提供，3 个大型发现队列输入只保留来源和哈希。
-- `result_tables.tsv`：49 张表的行数、字节数、公开 SHA-256、原始 SHA-256 和复制方式。S1d/S1e 的本地缓存溯源路径经脱敏，其余 47 张表逐字节复制。
-- `original_source_file_index.tsv`、`original_input_source_index.tsv`：原补充包索引。其中的 `packaged` 字段描述原补充包状态，不代表本仓库的打包状态。
+相对[首版](https://github.com/drfengshengyi/pueraria_onfh_analysis/tree/3e2eb0e860309638cbbe1291fc277dbf80e80a7e)，v24 保留了 42 张表，更新了 S1a、S1b、S1f、S6g 的注释及 S3a、S3i、S6a 的置换结果，新增 S8a–S8f 和 S9a–S9f。现行表号和用途见 [table_index.tsv](../results/table_index.tsv)。
 
-## 路径脱敏
+## 初始归档
 
-`sanitization.tsv` 记录公开副本中发生变化的非脚本文件。处理仅限把云端或本机绝对路径替换为 `<WORK>`、`<SOURCE>`、`<WORKSPACE>` 等占位符；参数、样本定义、科学数值和原始哈希字段保留。脱敏文件不再声称是逐字节原件。
-
-外部比较的归档 `protocol.json` 因路径脱敏改变哈希，`results/external_baselines/output_manifest.tsv` 已按公开副本重新计算该条目。其余归档数值结果保持原样，独立审计使用更新后的公开清单。
-
-## 未纳入内容
-
-未纳入作者待办、投稿管理、云端交接、服务器信息、文稿生成脚本、原始大矩阵或凭据。仓库未附加许可证；公开前由作者决定。
+`original_source_file_index.tsv` 和 `original_input_source_index.tsv` 的 `packaged` 字段记录初始归档的收录范围。`sanitization.tsv` 记录初版公开副本中的路径替换。外部比较归档的 `protocol.json` 已移除本地绝对路径，`results/external_baselines/output_manifest.tsv` 记录相应的哈希。该目录保留初始 2,000 次置换结果，用于独立核对。

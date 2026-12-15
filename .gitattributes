@@ -1,1 +1,3 @@
-* -text
+* -text whitespace=cr-at-eol
+# Preserve the final empty fields of the supplied tab-delimited data.
+results/tables/*.tsv whitespace=cr-at-eol,-blank-at-eol

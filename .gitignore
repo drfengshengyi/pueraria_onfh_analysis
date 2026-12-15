@@ -25,3 +25,6 @@ Thumbs.db
 .env
 *.pem
 *.key
+
+# Supplement outputs, including optional permutation arrays
+/reproduce/recalculated/

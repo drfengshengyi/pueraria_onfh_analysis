@@ -32,5 +32,5 @@
     "nonnumeric_columns_exact": true
   },
   "comparison": "Numeric values and keys, not gzip bytes or floating-point text formatting",
-  "metadata_version_note": "The historical protocol records a 1441-byte metadata file (ea6e4ec...); the packaged/current table is 1553 bytes (732b3bca...). The matrix and scientific weights have matching hashes. Metadata is hashed but not read for numeric scoring."
+  "metadata_version_note": "The historical protocol records a 1441-byte metadata file (ea6e4ec...); the frozen scoring input is 1553 bytes (732b3bca...). The v24 S6g annotation is documented separately. The matrix and scientific weights have matching hashes. Metadata is hashed but not read for numeric scoring."
 }

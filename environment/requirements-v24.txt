@@ -1,0 +1,2 @@
+# Tested with CPython 3.14.6 on Windows for reproduce/*.py
+numpy==2.5.1

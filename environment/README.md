@@ -1,9 +1,10 @@
-# 环境记录
+# 运行环境
 
-- `requirements-recorded.txt`：原科学运行保存的核心 Python 版本，不是本次整理时新安装环境的声明。
-- `requirements-preprocess.txt`：在原核心依赖上补充原始成分工作簿读取所需 openpyxl；原协议未保存其精确版本。
-- `requirements-plotting.txt`：绘图所需 Matplotlib，以及原身份图交付流程使用的 Pillow/PyMuPDF；这些不是核心数值复算的额外前提。
-- `python-version.txt`：原科学 Python 版本。
-- R 4.6.1、Matrix、jsonlite、digest 等原始记录见 `../protocols/R_sessionInfo.txt`。
+复算 v24 的 15 张表只需 Python 和 NumPy。本次使用 Python 3.14.6、NumPy 2.5.1，安装清单见 [requirements-v24.txt](requirements-v24.txt)。另运行 `validation/run_bounded_checks.py` 时还需要 pandas，本次使用 3.0.5。具体命令见 [REPRODUCE.md](../REPRODUCE.md)。
 
-当前整理实际运行版本写入 `../validation/repository_validation.json`。跨版本复算应比较数值和键，不要求 gzip 字节或浮点文本格式完全一致。
+原始分析使用独立的 Python 3.10.12 环境。两套依赖各自固定了 NumPy 版本，请分开安装。
+
+- [requirements-recorded.txt](requirements-recorded.txt) 列出原始核心科学计算依赖。threadpoolctl 版本未记录。
+- [requirements-preprocess.txt](requirements-preprocess.txt) 补充读取原始成分工作簿的 openpyxl。
+- [requirements-plotting.txt](requirements-plotting.txt) 列出绘图和图件导出依赖。
+- [python-version.txt](python-version.txt) 和 [R_sessionInfo.txt](../protocols/R_sessionInfo.txt) 保留原分析的环境信息。

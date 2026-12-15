@@ -7,6 +7,7 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -75,10 +76,30 @@ def main() -> None:
         if actual_rows != int(row["rows"]):
             failures.append(f"Result table row mismatch: {row['packaged_path']} ({actual_rows} != {row['rows']})")
     checks["result_tables_verified"] = len(table_manifest)
-    if len(table_manifest) != 49:
-        failures.append(f"Expected 49 indexed result tables, found {len(table_manifest)}")
+    index = read_tsv(ROOT / "results/table_index.tsv")
+    indexed = {(r["id"], r["file"], r["rows"]) for r in index}
+    recorded = {(r["id"], r["packaged_path"], r["rows"]) for r in table_manifest}
+    checks["result_table_rows"] = sum(int(row["rows"]) for row in table_manifest)
+    if (len(table_manifest) != 61 or len(index) != 61 or len({r["id"] for r in index}) != 61
+            or indexed != recorded or checks["result_table_rows"] != 79746):
+        failures.append("Expected 61 matching v24 tables and 79,746 data rows")
+    required = {"docs/supplement_v24.txt", "results/table_index.tsv"}
+    required.update(r["file"] for r in index)
+    required.update(r["packaged_path"] for r in script_rows + included
+                    if r["packaged_path"].startswith("reproduce/"))
+    entries = (ROOT / "provenance/v24_SHA256.txt").read_text(encoding="utf-8-sig").splitlines()
+    hashes = [line.split("  ", 1) for line in entries]
+    if len(hashes) != 78 or {name for _, name in hashes} != required:
+        failures.append("Supplement inventory differs from the 78 expected v24 files")
+    for expected_hash, name in hashes:
+        path = ROOT / name
+        if not path.is_file() or sha256(path) != expected_hash:
+            failures.append(f"Supplement SHA-256 mismatch: {name}")
+    checks["supplement_files_verified"] = len(hashes)
 
-    python_files = sorted((ROOT / "scripts").rglob("*.py")) + sorted((ROOT / "validation").glob("*.py"))
+    python_files = sorted((ROOT / "scripts").rglob("*.py"))
+    for directory in ("validation", "reproduce"):
+        python_files.extend(sorted((ROOT / directory).glob("*.py")))
     for path in python_files:
         try:
             ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path.relative_to(ROOT)))
@@ -86,7 +107,16 @@ def main() -> None:
             failures.append(f"Python parse failure: {path.relative_to(ROOT)}: {exc}")
     checks["python_files_parsed"] = len(python_files)
 
-    files = [path for path in ROOT.rglob("*") if path.is_file()]
+    files = []
+    excluded = {".git", ".venv", "rerun", "validation/_work", "reproduce/recalculated"}
+    for base, dirs, names in os.walk(ROOT):
+        folder = Path(base)
+        dirs[:] = [d for d in dirs if d != "__pycache__"
+                   and (folder / d).relative_to(ROOT).as_posix() not in excluded]
+        if any((folder / name).is_symlink() for name in dirs + names):
+            failures.append("Symbolic links are not permitted in the public copy")
+        files.extend(folder / name for name in names)
+
     checks["file_count"] = len(files)
     checks["total_bytes"] = sum(path.stat().st_size for path in files)
     oversized = [str(path.relative_to(ROOT)) for path in files if path.stat().st_size > MAX_FILE_BYTES]
@@ -94,8 +124,6 @@ def main() -> None:
         failures.append(f"Files over 25 MiB: {oversized}")
     if checks["total_bytes"] > MAX_REPOSITORY_BYTES:
         failures.append("Repository exceeds 100 MiB")
-    if any(path.is_symlink() for path in ROOT.rglob("*")):
-        failures.append("Symbolic links are not permitted in the public copy")
     if (ROOT / "frozen_inputs/feasibility_v7/inputs/counts.mtx").exists():
         failures.append("The large discovery count matrix must not be committed")
 
@@ -109,11 +137,18 @@ def main() -> None:
     flagged_credentials: list[str] = []
     self_path = Path(__file__).resolve()
     for path in files:
-        if path.resolve() == self_path or path.suffix.lower() not in TEXT_SUFFIXES and path.name != ".gitignore":
+        readable = (path.suffix.lower() in TEXT_SUFFIXES or path.name.endswith(".tsv.gz")
+                    or path.name in {".gitignore", ".gitattributes"} or path.suffix == ".log")
+        if not readable or path.resolve() == self_path:
             continue
         try:
-            text = path.read_text(encoding="utf-8-sig")
+            if path.name.endswith(".tsv.gz"):
+                with gzip.open(path, "rt", encoding="utf-8-sig") as handle:
+                    text = handle.read()
+            else:
+                text = path.read_text(encoding="utf-8-sig")
         except UnicodeError:
+            failures.append(f"Could not scan UTF-8 file: {path.relative_to(ROOT)}")
             continue
         relative = str(path.relative_to(ROOT))
         if forbidden_path.search(text):

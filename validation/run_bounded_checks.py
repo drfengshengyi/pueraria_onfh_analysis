@@ -22,7 +22,7 @@ WORK = ROOT / "validation/_work"
 
 def run(command: list[str], cwd: Path, log_path: Path) -> str:
     completed = subprocess.run(
-        [sys.executable, "-B", *command], cwd=cwd, text=True,
+        [sys.executable, "-X", "utf8", "-B", *command], cwd=cwd, text=True, encoding="utf-8",
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False,
     )
     output = completed.stdout.replace(str(ROOT), "<REPO>")
@@ -119,7 +119,7 @@ def main() -> None:
             "responses": response_check,
             "gene_contributions": contribution_check,
             "comparison": "Numeric values and keys, not gzip bytes or floating-point text formatting",
-            "metadata_version_note": "The historical protocol records a 1441-byte metadata file (ea6e4ec...); the packaged/current table is 1553 bytes (732b3bca...). The matrix and scientific weights have matching hashes. Metadata is hashed but not read for numeric scoring.",
+            "metadata_version_note": "The historical protocol records a 1441-byte metadata file (ea6e4ec...); the frozen scoring input is 1553 bytes (732b3bca...). The v24 S6g annotation is documented separately. The matrix and scientific weights have matching hashes. Metadata is hashed but not read for numeric scoring.",
         }
         (CURRENT / "compound_comparison.json").write_text(json.dumps(compound_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         result["compound_response_recalculation"] = compound_report
