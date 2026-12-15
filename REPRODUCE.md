@@ -1,26 +1,26 @@
 # 复现说明
 
-## v24 随稿分析
+## v27 随稿分析
 
 在仓库根目录使用单独的 Python 环境。复算测试使用 Python 3.14.6 和 NumPy 2.5.1。静态校验只用 Python 标准库。
 
 ```bash
 python -B validation/validate_repository.py
-python -m pip install -r environment/requirements-v24.txt
-python -B validation/check_v24.py
+python -m pip install -r environment/requirements-v27.txt
+python -B validation/check_v27.py
 ```
 
-静态校验读取 [表索引](results/table_index.tsv) 和 [校验清单](provenance/v24_SHA256.txt)。快速复算沿用 S3a 的条件置换结果，重算 S8 的 6 张表和 S9a–S9e。要从保存的分层、表达量和权重重做条件置换，运行下列命令。
+静态校验读取 [表索引](results/table_index.tsv) 和 [校验清单](provenance/v27_SHA256.txt)。快速复算沿用 S3a 的条件置换结果，重算 S8a–S8f、S9a–S9e、S9g–S9i 和 S10a–S10l 共 26 张表。要从保存的分层、表达量和权重重做条件置换，运行下列命令。
 
 ```bash
-python -B validation/check_v24.py --full
+python -B validation/check_v27.py --full
 ```
 
-该命令并行运行三个置换任务，每个任务执行 200,000 次置换。程序在临时目录生成 S6a、S3a、S3i 和独立随机序列的结果，再生成 S9f、S8a–S8f 和 S9a–S9e。下游脚本读取刚刚核对通过的上游表。程序先逐字节比较，若文本格式存在差异，则按原行列顺序核对表头、字段和数值。小数采用相对容差 1e-10、绝对容差 1e-12，整数计数及文字标签要求完全一致。结束时显示 `PASS: 15 tables checked`。
+该命令并行运行三个置换任务，每个任务执行 200,000 次置换。程序在临时目录生成 S6a、S3a、S3i 和独立随机序列的结果，再复算 S9f 及快速模式的 26 张表。下游脚本读取刚刚核对通过的上游表。程序先逐字节比较，若文本格式存在差异，则按原行列顺序核对表头、字段和数值。小数采用相对容差 1e-10、绝对容差 1e-12，整数计数及文字标签要求完全一致。结束时显示 `PASS: 30 tables checked`。
 
 ### 保留每一步的输出
 
-下列命令直接调用随稿脚本，结果写到 `reproduce/recalculated/`。同名输出在重跑时更新，随稿原表保留在 `results/tables/`。直接运行时，S8、S9 和精度汇总脚本读取随稿的上游表。若要让重算结果逐步传递到下一步，请用上面的 `--full` 命令。
+下列命令直接调用随稿脚本，S8 和 S9 等结果写到 `reproduce/recalculated/`，GO 结果写到 `reproduce/GO_BP/recalculated/`。同名输出在重跑时更新，随稿原表保留在 `results/tables/`。直接运行时，S8、S9 和精度汇总脚本读取随稿的上游表。若要让重算结果逐步传递到下一步，请用上面的 `--full` 命令。
 
 ```bash
 python -B reproduce/recalculate_permutations.py
@@ -28,6 +28,11 @@ python -B reproduce/recalculate_permutations.py --check-seed
 python -B reproduce/summarize_precision.py
 python -B reproduce/recalculate.py
 python -B reproduce/recalculate_S9.py
+python -B reproduce/GO_BP/src/analyze.py
+python -B reproduce/GO_BP/src/contrast.py
+python -B reproduce/GO_BP/src/fig1e.py
+python -B reproduce/GO_BP/src/check_tables.py
+python -B reproduce/recalculate_S9_extra.py
 ```
 
 | 数据与任务 | 随机种子 | 结果 |
@@ -36,13 +41,23 @@ python -B reproduce/recalculate_S9.py
 | 1,535 个共同背景基因，图 8 | 20261201 | S3a、S3i，每套权重校正 42 项 |
 | 共同背景的独立随机序列 | 20261214 | `S3a_check_seed.tsv`，与初始序列和主结果一起汇入 S9f |
 
-用 `--background 1500` 或 `--background 1535` 可单独重跑一套背景，`--save-null` 另存原始置换分布。脚本检查主序列前 2,000 次的结果。S3b、S6b 枚举 8 名供者的 256 种符号组合。供者配对检验与条件置换采用各自的校正范围，具体见 [随稿说明](docs/supplement_v24.txt)。
+用 `--background 1500` 或 `--background 1535` 可单独重跑一套背景，`--save-null` 另存原始置换分布。脚本检查主序列前 2,000 次的结果。S3b、S6b 枚举 8 名供者的 256 种符号组合。供者配对检验与条件置换采用各自的校正范围，具体见 [随稿说明](docs/supplement_v27.txt)。
 
-以上步骤使用 `reproduce/inputs/` 下的 11 份输入和随稿表中的程序权重等数据。它们从已拟合的留出供者得分开始。若需从计数矩阵重新估计 NMF 程序，按下面的原分析流程准备数据。
+### v27 的增量分析
+
+GO 分析使用 `reproduce/GO_BP/inputs/` 下的注释快照和 S5a 的参考权重。主分析对 6 个程序的 8,748 项检验统一作 BH 校正，4 种敏感性分析分别校正。S10j 对 1,458 项程序间比较另行校正。S10l 按图中顺序导出 42 行气泡矩阵数据和 5 行敏感性分析数据。`fig1e.py` 生成数据表，S10l 的 panel 列区分 1E 与 1F。
+
+患者重计分、指标比较和共同注释基因检出情况由 `recalculate_S9_extra.py` 生成。该脚本读取 S9a、S9d、S9f、S10b、S10k 及已存输入。直接运行时读取随稿表，整体验证脚本在临时目录中使用新生成的上游数据。S9h 的 joint_posthoc 为事后描述。
+
+图 6、7 中的 conditional null 是在表达量和检出率相近的基因间随机置换权重后形成的参照分布。小提琴图显示随机响应的分布，黑菱形标示实际观测值。对应背景为 1,500 个基因，按每套权重的 18 项检验校正。表 1 和图 8 则纳入固定面板，采用 1,535 个基因的共同背景和 42 项检验。
+
+需要用 SciPy 独立核算精确概率时，在完成 GO 的逐步导出后运行 `python -B reproduce/GO_BP/src/verify.py`。该可选程序会改写 `reproduce/GO_BP/QA_statistics.txt`。归档注释来自 [GO 和 HGNC 源文件清单](reproduce/GO_BP/inputs/provenance.json)。若从原始数据库重建注释，按 [补充说明](docs/supplement_v27.txt) 在副本中使用 `build_annotations.py`。
+
+以上步骤从保存的程序载荷、留出供者得分和表达矩阵子集开始。原始 NMF 重训需另行准备下列输入。
 
 ## 原分析及初始 2,000 次置换归档
 
-[原始版本](https://github.com/drfengshengyi/pueraria_onfh_analysis/tree/3e2eb0e860309638cbbe1291fc277dbf80e80a7e) 保留原分析环境和执行记录。`results/external_baselines/`、`docs/S3_table_code_index.tsv` 及原冻结协议用于核查初始结果。引用 v24 结果时请使用 `results/table_index.tsv`。
+[原始版本](https://github.com/drfengshengyi/pueraria_onfh_analysis/tree/3e2eb0e860309638cbbe1291fc277dbf80e80a7e) 保留原分析环境和执行记录。`results/external_baselines/`、`docs/S3_table_code_index.tsv` 及原冻结协议用于核查初始结果。当前结果见 [v27 表索引](results/table_index.tsv)。历史 v24 数据与核对脚本可在 [v24 归档](https://github.com/drfengshengyi/pueraria_onfh_analysis/tree/5c679c0effc9f8dee0863eb40717e6a8d9c94e86) 取得。
 
 ### 1. 验证范围
 

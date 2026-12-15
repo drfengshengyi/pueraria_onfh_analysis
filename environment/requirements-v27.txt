@@ -1,0 +1,2 @@
+# Tested with Python 3.14.6 for validation/check_v27.py and --full
+numpy==2.5.1

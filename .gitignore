@@ -28,3 +28,5 @@ Thumbs.db
 
 # Supplement outputs, including optional permutation arrays
 /reproduce/recalculated/
+/reproduce/GO_BP/recalculated/
+/reproduce/GO_BP/raw/

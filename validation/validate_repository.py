@@ -80,17 +80,22 @@ def main() -> None:
     indexed = {(r["id"], r["file"], r["rows"]) for r in index}
     recorded = {(r["id"], r["packaged_path"], r["rows"]) for r in table_manifest}
     checks["result_table_rows"] = sum(int(row["rows"]) for row in table_manifest)
-    if (len(table_manifest) != 61 or len(index) != 61 or len({r["id"] for r in index}) != 61
-            or indexed != recorded or checks["result_table_rows"] != 79746):
-        failures.append("Expected 61 matching v24 tables and 79,746 data rows")
-    required = {"docs/supplement_v24.txt", "results/table_index.tsv"}
+    observed = {p.relative_to(ROOT).as_posix() for p in (ROOT / "results/tables").glob("*.tsv*")}
+    if observed != {r["file"] for r in index}:
+        failures.append("Unindexed or missing result tables")
+    if (len(table_manifest) != 76 or len(index) != 76 or len({r["id"] for r in index}) != 76
+            or indexed != recorded or checks["result_table_rows"] != 126882):
+        failures.append("Expected 76 matching v27 tables and 126,882 data rows")
+    required = {"docs/supplement_v27.txt", "results/table_index.tsv",
+                "results/Table_S9_exploratory.xlsx", "results/Table_S10_GO_BP.xlsx",
+                "reproduce/GO_BP/QA_statistics.txt"}
     required.update(r["file"] for r in index)
     required.update(r["packaged_path"] for r in script_rows + included
                     if r["packaged_path"].startswith("reproduce/"))
-    entries = (ROOT / "provenance/v24_SHA256.txt").read_text(encoding="utf-8-sig").splitlines()
+    entries = (ROOT / "provenance/v27_SHA256.txt").read_text(encoding="utf-8-sig").splitlines()
     hashes = [line.split("  ", 1) for line in entries]
-    if len(hashes) != 78 or {name for _, name in hashes} != required:
-        failures.append("Supplement inventory differs from the 78 expected v24 files")
+    if len(hashes) != 107 or {name for _, name in hashes} != required:
+        failures.append("Supplement inventory differs from the 107 expected v27 files")
     for expected_hash, name in hashes:
         path = ROOT / name
         if not path.is_file() or sha256(path) != expected_hash:
@@ -100,6 +105,7 @@ def main() -> None:
     python_files = sorted((ROOT / "scripts").rglob("*.py"))
     for directory in ("validation", "reproduce"):
         python_files.extend(sorted((ROOT / directory).glob("*.py")))
+    python_files.extend(sorted((ROOT / "reproduce/GO_BP/src").glob("*.py")))
     for path in python_files:
         try:
             ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path.relative_to(ROOT)))
@@ -108,7 +114,8 @@ def main() -> None:
     checks["python_files_parsed"] = len(python_files)
 
     files = []
-    excluded = {".git", ".venv", "rerun", "validation/_work", "reproduce/recalculated"}
+    excluded = {".git", ".venv", "rerun", "validation/_work", "reproduce/recalculated",
+                "reproduce/GO_BP/recalculated", "reproduce/GO_BP/raw"}
     for base, dirs, names in os.walk(ROOT):
         folder = Path(base)
         dirs[:] = [d for d in dirs if d != "__pycache__"

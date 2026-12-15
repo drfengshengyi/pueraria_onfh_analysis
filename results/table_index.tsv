@@ -60,3 +60,18 @@ S9c	results/tables/S9c_KD_omissions.tsv	20	主动脉瓣内皮细胞敲低组和�
 S9d	results/tables/S9d_program_panel_comparison.tsv	14	表1的14个指标与图8共同背景下的外部响应和20万次条件置换BH校正结果	POST_HOC_EXPLORATORY
 S9e	results/tables/S9e_KD_omission_details.tsv	180	各培养条件及计分方式下9种剔除组合的样本名和响应，S9c明细	POST_HOC_EXPLORATORY
 S9f	results/tables/S9f_conditional_precision.tsv	84	共同背景下初始置换、延长序列与独立序列的检验精度对照	MONTE_CARLO_PRECISION_CHECK
+S9g	results/tables/S9g_P3_rescoring.tsv	5	同一批319个动脉样内皮细胞中，原得分、前100个基因加权及等权得分、去除4个重叠基因后的得分与PPARG的偏秩相关	POSTHOC_EXPLORATORY
+S9h	results/tables/S9h_screen_and_perturbations.tsv	14	表1的14项指标及事后对照，列出患者筛选结果、oxLDL暴露下敲低PPARG及氢化可的松处理后的中心化响应和校正结果	POSTHOC_EXPLORATORY
+S9i	results/tables/S9i_joint_annotation_detection.tsv	12	P3中兼有迁移调控与细胞黏附注释的12个基因在4名供者动脉样内皮细胞中的检出数	POSTHOC_EXPLORATORY
+S10a	results/tables/S10a_summary.tsv	30	不同背景和入选基因数下6个程序的功能注释覆盖率及富集结果汇总	EXPLORATORY_GO_BP
+S10b	results/tables/S10b_main.tsv	8748	前100名中有注释的基因与1 373个已注释建模基因比较，6个程序共8 748项检验	EXPLORATORY_GO_BP
+S10c	results/tables/S10c_omit4.tsv	8700	去除炎症黏附面板与P3共有的4个基因后重复分析，6个程序共8 700项检验	EXPLORATORY_GO_BP
+S10d	results/tables/S10d_all1500.tsv	8748	采用全部1 500个建模基因作为背景，前100名均计入分母	EXPLORATORY_GO_BP
+S10e	results/tables/S10e_top50.tsv	8748	各程序权重前50名的GO-BP富集分析	EXPLORATORY_GO_BP
+S10f	results/tables/S10f_top150.tsv	8748	各程序权重前150名的GO-BP富集分析	EXPLORATORY_GO_BP
+S10g	results/tables/S10g_mapping.tsv	1500	建模基因、HGNC符号映射、GO-BP注释及各程序内的权重排名	EXPLORATORY_GO_BP
+S10h	results/tables/S10h_P3_P5.tsv	130	P3和P5的13个功能条目在5种分析中的结果，q值来自对应全量检验	EXPLORATORY_GO_BP
+S10i	results/tables/S10i_significant.tsv	56	主分析中BH校正q<0.05的全部程序与条目组合	EXPLORATORY_GO_BP
+S10j	results/tables/S10j_P3_vs_P5.tsv	1458	去除8个共有基因后直接比较P3与P5的其余基因，1 458项双侧检验	EXPLORATORY_GO_BP
+S10k	results/tables/S10k_gene_detail.tsv	192	P3与P5前100个基因并集的功能注释及4个重叠基因的标记	EXPLORATORY_GO_BP
+S10l	results/tables/S10l_plot_data.tsv	47	正文图1E的42个程序与条目组合及图1F的5项分析，保留各自完整检验族的BH校正q值	FIGURE_1EF_SOURCE

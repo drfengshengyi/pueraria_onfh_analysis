@@ -1,0 +1,107 @@
+利用可解释机器学习优选酒精相关股骨头坏死研究中的葛根成分与骨血管内皮细胞分子指标
+Interpretable machine learning to prioritize Pueraria root constituents and molecular readouts in bone vascular endothelial cells for research on alcohol-associated osteonecrosis of the femoral head
+
+补充资料索引与复算说明
+
+Table_S9_exploratory.xlsx和Table_S10_GO_BP.xlsx分别提供S9与S10全部工作表。完整数据以results/tables下的TSV为准。
+
+术语与数据来源
+患者股骨头组织（SRP361778）  单细胞转录组包含2 437个候选内皮细胞（candidate endothelial cells）。总体包括动脉样、毛细血管样、静脉样、淋巴样和未定型内皮细胞，分别对应arterial-like、capillary-like、venous-like、lymphatic-like和unresolved。表中简写沿用数据字段。骨血管内皮细胞（bone vascular endothelial cells）是本研究优选分子指标的目标细胞。
+GSE60332  骨微血管内皮细胞（bone microvascular endothelial cells, BMVECs），8名股骨颈骨折供者，氢化可的松处理与配对对照。表中bone指该实验。
+GSE206927  主动脉瓣内皮细胞（aortic valve endothelial cells, AVECs），在常规培养和氧化低密度脂蛋白暴露下敲低PPARG。KD指敲低，oxLDL指氧化低密度脂蛋白。
+GSE226627  MCF-7细胞经大豆苷元或大豆苷处理后的表达变化。葛根成分（Pueraria root constituents）按化合物身份匹配，具体实验材料及其来源见S1和S6g。
+PPARG、PPARA为基因符号，PPARγ、PPARα为受体蛋白。P1～P6为NMF表达程序。患者细胞的程序得分、外部实验的原始响应和中心化响应分别报告。
+S1a、S1b、S1f、S6g、S8f统一实验情境和证据说明。保留原数据标识、分析字段名、历史来源代码及数据库原始测定记录。历史来源代码标记资料首次纳入分析的阶段。
+
+一、数据与用途
+results/table_index.tsv列出76张表的编号、用途、行数及文件位置。结果表以制表符分隔，按UTF-8读取。S6f以gzip压缩。S1～S7保留原始分析编号。S8a～S8f汇总已有结果并提供探索性对照。S9a～S9e为事后探索分析，S9f为置换精度复核。S9g～S9i对应患者重计分、指标对照与基因检出。S10a～S10l列出GO生物学过程（GO-BP）富集分析及图1E、F数据。复算步骤见第二至第五节。
+S1  3种成分、32个候选靶点及96个组合的药理和干预资料。S1f为分析后的证据整理。表中同一靶点的患者数据与敲低实验在不同成分行中重复展示。
+S2  靶点、程序及功能面板的供者内相关。S2f和S2g文件名沿用早期图号，现对应图5C。留一供者分型纳入319个动脉样内皮细胞，全队列分型纳入335个。比较全队列参考投影与按供者等权重新拟合的结果时，两者使用相同的335个细胞和基础协变量。
+S3  共同背景下的外部比较和多重校正。S3a～S3c分别为条件置换、配对符号翻转及样本评分。S3i包含图8A～C的中心化响应及相应原始响应。
+S4  内皮标志与细胞分型。S5  程序载荷、特征、标志及重拟合。S6  S6a、S6b按1 500个特征基因计算内皮扰动结果，其余表列成分处理响应及基因贡献。S7  供者与细胞计数。
+S8a  分母与阈值敏感性。P代表6个NMF程序，baseline代表8个固定面板。各列flags_010、015、020和025依次采用0.10、0.15、0.20和0.25的绝对中位ρ阈值。主分析为0.15。pooled_scopes为5种细胞范围的项目合计，靶点数按基因去重。
+S8b  每名供者的偏秩相关。all为总体内皮，arterial为动脉样，nonarterial为其余内皮（含未定型）。core2要求至少2个动脉核心标志阳性。arterial_plus_R和arterial_plus_panels分别在原9个协变量上增加R型标志的表达均值或3个功能面板。P1、P3、P5列为各程序与PPARG的偏相关。加调模型中留空的列未另计算。
+S8c  限共同供者的配对比较。先算每名供者的相关系数之差再取中位数。严格分型采用3名供者，其余对照采用4名。
+S8d  外部对照。bone为GSE60332，KD_NT和KD_oxLDL为GSE206927的两种条件。reference为原计分，exclude_overlap4为从P3前100个基因去掉ICAM1、SELE、TNFAIP3和CXCL8，equal_top100为同一组基因等权。权重在各矩阵内按可测基因重新归一化，保留共同背景。删除重叠基因前后，骨微血管内皮细胞实测基因数由94变为91，主动脉瓣内皮细胞由100变为96。新增两种计分用于描述性比较。
+S8e  共同背景下的响应、条件置换检验（每种权重42项）及骨微血管内皮细胞供者符号翻转检验（每种权重28项）。BH和BY均按相应检验组校正。主动脉瓣内皮细胞行的配对检验栏留空。固定面板在两种权重方案中保持同一计分方法，各自参与所在组的校正。
+S8f  96个成分与靶点组合在动脉样内皮中的证据。insufficient_donors表示供者数不足，below_threshold表示有可评价项目但未达到描述性标准。已映射测定和人源记录数用于定位药理记录。靶点敲低和直接成分处理分别列出。
+
+二、S8复算
+将整个补充包解压后，在解压目录运行 python reproduce/recalculate.py 。仅需要Python 3与NumPy。本次核对环境为Python 3.14.6、NumPy 2.5.1。输出写入reproduce/recalculated，供与results/tables的S8a～S8f逐项核对。脚本使用已拟合的留出供者得分与条件置换P值，复算偏相关、替代计分、符号翻转检验和校正值。原始NMF训练见原分析仓库，条件置换的复算方法见第四节。
+输入derived_cell_values.tsv.gz源于Liao等公开的处理后计数矩阵（https://doi.org/10.6084/m9.figshare.19243722，原始测序项目SRP361778），按原始计数与留出供者得分匹配。仅保留分析变量和研究供者代码。9个协变量包含计数、基因数、线粒体比例、4个身份分数、周期和即时早期应激。PPARG及标志基因经每细胞1万总计数归一化并作log1p变换。R列为AQP1、FMO2、APLNR变换后的平均值。P1、P3、P5沿用留出供者投影。
+三个GSE输入为共同背景与PPARG在对应公开矩阵中的可测行。GSE60332为8名供者配对log2表达比值。GSE206927为TPM，按列依次为常规培养对照、常规培养敲低、oxLDL对照和oxLDL敲低，每组3份。GSE226627为大豆苷与大豆苷元相对溶剂的组级log2表达比值。MCF-7的中心化按原分析使用1 500个特征基因。
+三、S9探索性对照
+
+分析代码和结果表 https://github.com/drfengshengyi/pueraria_onfh_analysis/tree/5c679c0effc9f8dee0863eb40717e6a8d9c94e86
+
+将整个补充包解压后，在解压目录运行 python reproduce/recalculate_S9.py 。使用Python 3和NumPy，输出到reproduce/recalculated/S9a.tsv至S9e.tsv。S8和S9两段程序可单独运行。各表与文件的对应关系见results/table_index.tsv。
+
+S9a  患者细胞内的两种计分方式
+使用ONFH1、3、5、6共319个动脉样细胞。以derived_cell_values.tsv.gz中第1个数据行为1，按row_1based对应arterial_top_genes.tsv.gz。后者包含同一细胞1 535个背景基因的平均表达值mean1535，以及P1、P3、P5各自前100个基因去重后的271列。各基因均按log1p(10 000 × 原始计数 / 该细胞总计数)计算。共同背景由S5a中的特征基因与S5e中用于固定面板的基因合并去重，排除PPARG。4名供者的1 535个背景基因及各程序的100个计分基因均可测。
+NMF为逐一留出供者得到的程序得分。weighted_raw为按全队列参考权重（S5d）归一化后前100个基因的加权均值，weighted_centered为该均值减去mean1535，equal_centered为等权均值减去mean1535。相关系数在供者内按正文1.3节的9个协变量调整，命名为变量1_变量2。患者细胞的重计分用于同队列比较，未重训NMF。图5A浅蓝区为PPARG_weighted_centered。
+
+S9b  患者逐例剔除和亚群对照
+固定S2d和S8b的原有供者内相关。omit为none时汇总全部4人，其余各行按剔除该供者后的3人取中位数。negative为动脉样内皮中ρ<0的供者数。capillary与venous限于相同4人的相应亚群，remaining含所有非动脉样内皮和未定型细胞。arterial_minus_remaining先在同一人内作差，再取中位数。固定面板未计算remaining。图8F列出每次剔除1名供者后中位ρ的最小和最大值。该范围用于考察个别供者对汇总值的影响。
+
+S9c和S9e  GSE206927样本剔除
+使用S3c中以1 535个基因为共同背景的中心化分数。NT为常规培养，OxLDL为氧化低密度脂蛋白暴露。在每种条件下，敲低组和阴性对照组各3份样本，分别剔除1份。以剩余样本的敲低组均值减去阴性对照组均值。S9c中KD_minus_control是全部6份样本的组间差，min与max是9种剔除组合的最小和最大值，same_sign记录与全样本方向相同的组合数。S9e逐组列出被剔除的样本和重算后的组间差。9种组合共享样本，范围不代表置信区间。top100和all_weights对应前100个基因与全部正权重基因。固定面板在两种方案下均以可测基因等权计分。
+
+S9d  14项指标并列比较
+从S2d提取动脉样内皮中PPARG与6个程序及8个固定面板的偏相关。signs为正向/负向供者数，passes_descriptive_filter按未四舍五入的系数判定，标准为可评价供者≥4、|中位ρ|≥0.15、方向一致率≥75%。P6只有3名可评价供者。外部响应取自S8e中top100方案，固定面板使用可测基因等权计分。bone、KD_baseline、KD_oxLDL分别对应骨微血管内皮细胞氢化可的松处理、主动脉瓣内皮细胞常规培养和oxLDL暴露下敲低PPARG。q沿用42项条件置换检验的BH校正，供者符号翻转与BY校正见S8e。各指标按研究问题事后汇总，沿用原样本和各自的检验。
+
+S9f  共同背景下的置换精度
+初始2 000次置换（initial_2000）用于追溯原计算，正文采用原随机序列延长至200 000次的结果（primary_200000）。更换随机序列后另作200 000次置换（check_200000），评估蒙特卡洛误差对判断的影响。三组数据沿用相同的样本、表达量、分层及权重。每套权重方案对14个指标和3个条件的42项检验分别进行BH与BY校正。S9f的84行包含两套权重方案。图8F和S9d均采用primary_200000的top100方案。
+
+S9g～S9i  患者重计分、事后并列比较与检出情况
+在解压目录运行 python reproduce/recalculate_S9_extra.py 。程序读取随稿表及reproduce/inputs下的两份压缩数据，输出reproduce/recalculated/S9g.tsv、S9h.tsv和S9i.tsv，使用Python 3和NumPy。
+S9g  按S9a的9项协变量在每名供者内作偏秩相关。rho_LODO为原留一供者投影结果。rho_weighted100和rho_equal100使用同一参考模型前100个基因的加权或等权表达均值。rho_weighted96从前100个基因中剔除ICAM1、SELE、TNFAIP3及CXCL8，保留96个基因，不递补，权重之和重新归一为1。3种重计分均减去各细胞相同的1 535个基因的平均表达量。末行rho为4名供者的中位数，n_cells为4人细胞总数。
+S9h  汇总S9d与S9f的前100个基因方案，固定面板采用可测基因等权。screen表示供者数至少4、中位ρ的绝对值至少0.15且同向比例至少75%。NE表示供者不足4名。KD_oxLDL指oxLDL条件下敲低PPARG后的中心化响应，hydrocortisone指氢化可的松处理后的中心化响应。KD和HC对应两种实验。条件置换检验保留14项指标×3种对比的42项校正范围。check使用另一随机序列，均置换20万次。joint_posthoc表示同时达到患者筛选条件且KD_q_BH<0.05，系事后描述，未对4项重做多重校正。患者的筛选标准按未取整的相关系数判断。
+S9i  同时满足S10k的in_P3_top100、migration_regulation、adhesion均为1的12个基因。in_panel为炎症黏附面板成员标记，GO_0007160为细胞与基质黏附注释标记。逐供者列名后缀为细胞总数，数值为标准化表达量大于0的细胞数。fraction为319个细胞中检出的比例。检出只描述可测性。
+
+四、条件置换与复算
+解压完整补充包，在解压目录运行以下命令。需要Python 3和NumPy。所有结果写到reproduce/recalculated，不覆盖随稿数据。
+  python reproduce/recalculate_permutations.py
+  python reproduce/recalculate_permutations.py --check-seed
+  python reproduce/summarize_precision.py
+
+第一条命令生成S6a.tsv（1 500个基因，图6和图7）及S3a.tsv、S3i.tsv（1 535个基因，图8）。两套背景的原始种子依次为20261028和20261201。可通过 --background 1500 或 --background 1535 分开运行。增加 --save-null 可输出用于重绘分布的原始置换响应。按对应实验的背景均值中心化后得到图示分布。S3b、S6b为枚举8名供者全部256种符号组合的结果，检验单位为供者，不受基因权重置换次数影响。
+第二条命令按种子20261214在共同背景下重复计算，输出S3a_check_seed.tsv。第三条命令读取该文件、初始记录和主结果，生成S9f.tsv。S8e和S9d分别由第二、三节的程序读取随稿S3a、S8e生成。
+输入文件位于reproduce/inputs。S3a_initial2000.tsv与S6a_initial2000.tsv保存扩展前的行标识、观察值与初始检验结果，供还原原顺序并检查前2 000次结果。四份matching_strata文件记录各背景与数据集的可测基因和原有分层，分层变量为表达量与检出率。层内联合置换基因权重，每次排列用于同一实验的所有指标。独立随机序列采用等价的层内效应重排。双侧P值为较小侧含并列值的计数加1后除以置换总数加1，再乘2，最大取1。原始与中心化响应共用检验结果。共同背景与特征基因背景分别按42项和18项校正。完整输入包括S5a、S5d、S5e的权重与基因清单，以及GSE60332与GSE206927的表达数据。
+
+
+五、表达程序的GO-BP注释与图1E、F
+S10a  不同背景和入选基因数下6个程序的功能注释覆盖率及富集结果汇总。
+S10b  前100名中有注释的基因与1 373个已注释建模基因比较，6个程序共8 748项检验。
+S10c  去除炎症黏附面板与P3共有的4个基因后重复分析，6个程序共8 700项检验。
+S10d  采用全部1 500个建模基因作为背景，前100名均计入分母。
+S10e  各程序权重前50名的GO-BP富集分析。
+S10f  各程序权重前150名的GO-BP富集分析。
+S10g  建模基因、HGNC符号映射、GO-BP注释及各程序内的权重排名。
+S10h  P3和P5的13个功能条目在5种分析中的结果，q值来自对应全量检验。
+S10i  主分析中BH校正q<0.05的全部程序与条目组合。
+S10j  去除8个共有基因后直接比较P3与P5的其余基因，1 458项双侧检验。
+S10k  P3与P5前100个基因并集的功能注释及4个重叠基因的标记。
+S10l  正文图1E的42个程序与条目组合及图1F的5项分析，保留各自完整检验族的BH校正q值。
+
+统计方法及数据字段
+以S5a的1 500个建模特征为候选背景，按S5a的rank排序。前100名及相应权重与S5d一致。S1c中32个靶基因均未参与模型拟合。按HGNC批准符号和唯一曾用名匹配，1 467个原名和26个曾用名匹配成功，7个未解析。对人类GAF中的UniProtKB和RNAcentral记录，排除NOT、ND、根条目及非生物学过程注释，保留电子注释（IEA）。按is_a和part_of关系向上归并，按基因和条目去重。
+主分析先取各程序前100名，再与有可用注释的1 373个基因取交集，不递补。P1～P6分别纳入87、95、95、95、96、93个基因。保留包含10～500个背景基因的条目。单侧Fisher精确检验使用超几何分布右尾概率。每种分析的6个程序合并进行Benjamini–Hochberg（BH）校正，零命中条目计入，q<0.05标记为1。GO条目之间存在上下位关系和基因重叠，显著组合数不代表相互独立的生物学过程。
+k为前景命中数，n为前景纳入数，M为背景命中数，N为背景分母。fold=(k/n)/(M/N)。genes列按权重顺序列出命中基因，保留建模时的名称。main为主分析，omit4从全部程序和背景同时剔除ICAM1、SELE、TNFAIP3、CXCL8，不递补，背景为1 369个，P3纳入91个。all1500将未注释者计入分母，top50和top150改变权重截点。每项敏感性分析单独在6个程序中校正。图1E选列迁移调控、黏附、细胞与基质黏附、应激、内皮分化调控、血管生成及P2中q值最小的肽反应条目。圆面积与富集倍数成正比，空白对应k=0。图1F以条长表示P3中GO:0030334的富集倍数。两图以同一颜色区分q<0.01、0.01≤q<0.05及q≥0.05。S10l的panel为分面，row为图中行号，source为原表。1E取S10b中7项×6个程序，1F按S10b、e、f、c、d排列。q值沿用各自完整检验族的结果。
+S10j为探索性基因层面比较。去除前100名中共有的8个基因后，对仅入选P3和仅入选P5的87个和88个已注释基因按条目作双侧Fisher精确检验，独立校正1 458个条目。diff_percentage_points为前者命中比例减去后者命中比例，单位为百分点。S10k中1为命中，0为有注释但未命中，空白为无可用BP注释。筛选in_P3_top100、migration_regulation和adhesion三列均为1，可获得同时涉及细胞迁移调控和细胞黏附的12个P3基因。
+
+解压本补充包，在根目录按顺序运行以下命令。前4条仅需Python 3.10或更高版本，计算结果写入reproduce/GO_BP/recalculated，不覆盖随稿表。最后1条为可选的独立数值复核，需NumPy与SciPy。其检验记录见reproduce/GO_BP/QA_statistics.txt。
+  python reproduce/GO_BP/src/analyze.py
+  python reproduce/GO_BP/src/contrast.py
+  python reproduce/GO_BP/src/fig1e.py
+  python reproduce/GO_BP/src/check_tables.py
+  python reproduce/GO_BP/src/verify.py
+
+本包提供建模背景对应的注释快照，可离线复算。reproduce/GO_BP/inputs下的mapping.tsv为基因映射，evidence.tsv为直接注释证据，term2genes.tsv为传播后的条目集合，provenance.json列出源文件名、网址和SHA-256。可选的build_annotations.py用于从原始数据库文件重建快照，须在reproduce/GO_BP/raw下放入与哈希匹配的3份源文件，在副本中执行。HGNC在线表随时间更新，重建时使用同一快照。GO分析不涉及重新拟合NMF模型。
+数据来源及许可
+Gene Ontology Consortium, release 2026-05-19. Human GAF generated 2026-05-21. Annotations filtered to the study universe and propagated along is_a and part_of relations. Data licensed under CC BY 4.0.
+https://release.geneontology.org/2026-05-19/ontology/go-basic.obo
+https://release.geneontology.org/2026-05-19/annotations/goa_human.gaf.gz
+https://creativecommons.org/licenses/by/4.0/
+Ashburner et al. Nat Genet, 2000. https://doi.org/10.1038/75556
+The Gene Ontology Consortium. Nucleic Acids Res, 2026. https://doi.org/10.1093/nar/gkaf1292
+HGNC complete set, HUGO Gene Nomenclature Committee (CC0). Snapshot downloaded 2026-12-15. https://www.genenames.org/about/license/

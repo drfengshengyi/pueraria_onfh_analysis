@@ -1,15 +1,17 @@
 # 文件来源与版本
 
-## v24 随稿文件
+## v27 随稿文件
 
-[v24_SHA256.txt](v24_SHA256.txt) 列出补充包的 78 个文件。原包的 `README.txt` 在本仓库中对应 [docs/supplement_v24.txt](../docs/supplement_v24.txt)，清单中仅调整了该路径。原包 `Supplementary_Tables_S1-S9.zip` 的 SHA-256 为 `0c5e6106b9e5c17dddf1c980bb59baf9cdf075364de63060d4df49d1bce33d96`。
+[校验清单](v27_SHA256.txt) 覆盖 107 个随稿文件。源补充包内的 README.txt 移至 [docs/supplement_v27.txt](../docs/supplement_v27.txt)，两份 Excel 移至 results/。其余文件路径与补充包一致。文件内容与 v27 补充包逐字节一致。原始补充包的 SHA-256 为 `cc8573a0f33dbc322a292d3a5bc1a729f27cec058720ea7a46cb72b1d8b569c9`。
 
-- [scientific_scripts.tsv](scientific_scripts.tsv) 记录 24 个原分析脚本和 4 个随稿复算脚本的路径、大小与 SHA-256。
-- [inputs.tsv](inputs.tsv) 记录 `frozen_inputs/` 的 13 份输入、`reproduce/inputs/` 的 11 份衍生输入及 3 份需从公开来源准备的发现队列文件。
-- [result_tables.tsv](result_tables.tsv) 记录 61 张表的行数、大小和哈希。S1d 和 S1e 沿用首版已脱敏的缓存路径。`original_sha256` 对应各行所列的源归档，核对现行随稿表请用 `sha256` 列。
-- [metadata_version_note.md](metadata_version_note.md) 说明冻结的成分评分输入与 S6g 实验注释之间的差别。
+- [表清单](result_tables.tsv) 列出 76 张表和 126,882 行数据。原有 61 张表与 v24 一致，新增 S9g–S9i 及 S10a–S10l。S1d 和 S1e 保留早期脱敏处理，现行表按 sha256 列核对。
+- [脚本清单](scientific_scripts.tsv) 包含 24 个原分析脚本和 11 个随稿脚本。[输入清单](inputs.tsv) 包含 13 份原有小型输入、11 份衍生输入、4 份 GO 注释快照及来源资料。另有 3 份需从公开来源准备的发现队列文件。
+- [复算记录](../validation/v27_recalculation.tsv) 列出运行 validation/check_v27.py --full 后的 30 张结果表。独立 GO 数值核对见 [QA_statistics.txt](../reproduce/GO_BP/QA_statistics.txt)。
+- [成分响应元数据](metadata_version_note.md) 说明冻结输入和后续实验注释的区别。原随稿说明中引用的 [5c679c0](https://github.com/drfengshengyi/pueraria_onfh_analysis/tree/5c679c0effc9f8dee0863eb40717e6a8d9c94e86) 是原分析归档，v27 在该版本基础上增加复算资料。
 
-相对[首版](https://github.com/drfengshengyi/pueraria_onfh_analysis/tree/3e2eb0e860309638cbbe1291fc277dbf80e80a7e)，v24 保留了 42 张表，更新了 S1a、S1b、S1f、S6g 的注释及 S3a、S3i、S6a 的置换结果，新增 S8a–S8f 和 S9a–S9f。现行表号和用途见 [table_index.tsv](../results/table_index.tsv)。
+## v24 归档
+
+[历史清单](v24_SHA256.txt) 和 [历史复算记录](../validation/v24_recalculation.tsv) 对应 [v24 提交](https://github.com/drfengshengyi/pueraria_onfh_analysis/tree/5c679c0effc9f8dee0863eb40717e6a8d9c94e86)。历史清单中的 results/table_index.tsv 和其他版本相关文件请在该提交下核对。validation/repository_validation.json 保留原流程的工程测试和有限范围的数值核查。
 
 ## 初始归档
 

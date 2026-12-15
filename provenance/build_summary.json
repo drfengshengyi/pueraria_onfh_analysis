@@ -1,20 +1,20 @@
 {
   "repository": "pueraria_onfh_analysis",
-  "supplement": "v24",
-  "base_commit": "3e2eb0e860309638cbbe1291fc277dbf80e80a7e",
-  "file_count_at_build_excluding_this_summary": 198,
-  "total_bytes_at_build_excluding_this_summary": 21741186,
+  "supplement": "v27",
+  "base_commit": "5c679c0effc9f8dee0863eb40717e6a8d9c94e86",
+  "file_count_at_build_excluding_this_summary": 232,
+  "total_bytes_at_build_excluding_this_summary": 33944267,
   "original_scientific_files": 24,
-  "supplement_scripts": 4,
-  "included_small_inputs": 24,
-  "indexed_result_tables": 61,
-  "indexed_data_rows": 79746,
-  "supplement_files_verified": 78,
+  "supplement_scripts": 11,
+  "included_small_inputs": 28,
+  "indexed_result_tables": 76,
+  "indexed_data_rows": 126882,
+  "supplement_files_verified": 107,
   "large_discovery_inputs_included": false,
   "license_added": false,
   "validation": [
     "validation/static_check.json",
-    "validation/repository_validation.json",
-    "validation/v24_recalculation.tsv"
+    "validation/v27_recalculation.tsv",
+    "reproduce/GO_BP/QA_statistics.txt"
   ]
 }

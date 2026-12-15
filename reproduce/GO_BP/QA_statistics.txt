@@ -1,0 +1,7 @@
+Independent statistics check using Python 3.12.16, SciPy 1.18.0 and NumPy 2.4.6
+S10b: 8748 tests. Max |dp|=1.11e-15, max |dq|=1.33e-15. BH q<0.05: 56. PASS
+S10c: 8700 tests. Max |dp|=9.99e-16, max |dq|=9.99e-16. BH q<0.05: 53. PASS
+S10d: 8748 tests. Max |dp|=9.99e-16, max |dq|=1.67e-15. BH q<0.05: 66. PASS
+S10e: 8748 tests. Max |dp|=5.55e-16, max |dq|=1.22e-15. BH q<0.05: 52. PASS
+S10f: 8748 tests. Max |dp|=7.77e-16, max |dq|=1.22e-15. BH q<0.05: 83. PASS
+S10j: 1458 tests. Max |dp|=3.33e-16, max |dq|=1.11e-16. BH q<0.05: 0. PASS

@@ -1,0 +1,42 @@
+{
+  "release": "2026-05-19",
+  "gaf_header": "2026-05-21T08:10",
+  "sources": {
+    "go_0519.obo": [
+      "https://release.geneontology.org/2026-05-19/ontology/go-basic.obo",
+      "923645000afcb1df0e72e252b64950b1c2bcc98c9393fec8c1dd1a0f7c9d4d77"
+    ],
+    "goa_0519.gaf.gz": [
+      "https://release.geneontology.org/2026-05-19/annotations/goa_human.gaf.gz",
+      "db472faff1785878521693af62646546cea6af4a386609dd01c72c0554a46a30"
+    ],
+    "hgnc_complete_set.txt": [
+      "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+      "806c55f9a3527fe220c9d99846677181534529f1231c76e97c015eaa51b96eed"
+    ]
+  },
+  "hgnc_max_modified": "2026-12-07",
+  "matched_HGNC": 1493,
+  "with_BP": 1373,
+  "BP_terms": 7589,
+  "BP_terms_testable": 1458,
+  "unknown_term_rows": {},
+  "evidence_counts": {
+    "EXP": 5,
+    "HDA": 9,
+    "HEP": 6,
+    "HMP": 19,
+    "IBA": 2341,
+    "IC": 68,
+    "IDA": 4799,
+    "IEA": 6168,
+    "IEP": 159,
+    "IGI": 235,
+    "IMP": 2891,
+    "IPI": 22,
+    "ISO": 3,
+    "ISS": 2456,
+    "NAS": 956,
+    "TAS": 1336
+  }
+}
